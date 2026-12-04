@@ -79,7 +79,7 @@ curl -X POST https://api.callmissed.com/v1/images/generations \
 | `model` | string | `flux-2-pro` | Model ID (see below). |
 | `prompt` | string | — | Text description. 1–4000 characters. Required. |
 | `n` | integer | 1 | Number of images. 1–4. Billed per image. |
-| `size` | string | model default | Width×height, e.g. `1024x1024`, `768x768`, `1024x1536`. Per-model limits: `flux-2-pro` 256–1536 px per side, `flux-1.1-pro` at most 1.6 megapixels in total. A size outside the model's range returns `400`. |
+| `size` | string | model default | Width×height, e.g. `1024x1024`, `768x768`, `1024x1536`. Per-model limits: `flux-2-pro` 256–1536 px per side. A size outside the model's range returns `400`. |
 | `response_format` | string | `b64_json` | `b64_json` returns the image inline plus a signed `url`. `url` returns only the signed link (smaller response); if no link can be issued you get `b64_json` instead. |
 | `negative_prompt` | string | — | Concepts to avoid (e.g. "lowres, blurry"). At most 4000 characters. The FLUX Pro models ignore it. |
 | `seed` | integer | random | Reproducibility, `0`–`2147483647`. Same seed + prompt + model → same image. |
@@ -101,19 +101,16 @@ curl -X POST https://api.callmissed.com/v1/images/generations \
 
 `url` is a short-lived signed link — download or re-host it promptly. It is omitted when the image could not be stored, so always fall back to `b64_json`.
 
-`reference_images` work only with `gpt-image-2.5-sunburst`, `gpt-image-2.5-flare`, `gpt-image-2`, `gpt-image-1.5`, `nano-banana-2`, `nano-banana-pro` and `gemini-3.1-flash-lite-image`. The three Google models take at most 14 reference images, each at most 7 MB decoded and 14 MB in total. With any other model, or over those limits, the request fails `422` before any credits are reserved, rather than quietly ignoring your references. `reference_pdf` only adds text to the prompt, so it works with every model.
+`reference_images` work only with `gpt-image-2.5-sunburst`, `gpt-image-2.5-flare`, `nano-banana-2`, `nano-banana-pro` and `gemini-3.1-flash-lite-image`. The three Google models take at most 14 reference images, each at most 7 MB decoded and 14 MB in total. With any other model, or over those limits, the request fails `422` before any credits are reserved, rather than quietly ignoring your references. `reference_pdf` only adds text to the prompt, so it works with every model.
 
 ## Models
 
 | ID | Creator | Plan | Speed | Best for |
 |----|---------|------|-------|----------|
 | `flux-2-pro` | Black Forest Labs | Paid | Medium | Flagship FLUX fidelity |
-| `flux-1.1-pro` | Black Forest Labs | Paid | Fast | Production-grade at lower cost. Deprecated, sunset 2026-11-16 → `flux-2-pro` |
 | `gpt-image-2.5-sunburst` | OpenAI | Paid | Medium | Most capable generation + editing, inpainting |
 | `gemini-3.1-flash-lite-image` | Google | Paid | Fast | Low-cost generation with reference edits |
 | `gpt-image-2.5-flare` | OpenAI | Paid | Fast | Fast everyday generation, on-image text |
-| `gpt-image-2` | OpenAI | Paid | Medium | Accurate on-image text, marketing visuals. Deprecated, sunset 2026-11-16 → `gpt-image-2.5-flare` |
-| `gpt-image-1.5` | OpenAI | Paid | Medium | Precise editing, logo/face preservation. Deprecated, sunset 2026-11-16 → `gpt-image-2.5-flare` |
 | `nano-banana-pro` | Google | Paid | Medium | Infographics, accurate typography |
 | `nano-banana-2` | Google | Paid | Fast | Multimodal (text + reference images) |
 
@@ -121,9 +118,7 @@ The free plan has no image model. Every model needs Starter or above; a free
 key gets `403 model_not_available`. The retired `flux-2-klein-9b`,
 `lucid-origin`, `phoenix-1.0`, `sdxl-lightning` and `dreamshaper-8-lcm` IDs are
 answered by `flux-2-pro` on paid plans — see
-[Retired and deprecated models](/docs/models#retired-and-deprecated-models). `flux-1.1-pro` is currently
-under maintenance and returns `503 model_under_maintenance` — use `flux-2-pro` or
-`gpt-image-2.5-flare`.
+[Retired and deprecated models](/docs/models#retired-and-deprecated-models).
 
 ### Availability fallback
 
@@ -151,12 +146,9 @@ Flat per-image price, converted to credits at 1 credit = ₹1 ≈ US$0.0104 (US$
 |-------|---------------|-------------------|
 | `gpt-image-2.5-sunburst` | $0.2604 | 25 |
 | `gpt-image-2.5-flare` | $0.2604 | 25 |
-| `gpt-image-2` | $0.2604 | 25 |
-| `gpt-image-1.5` | $0.2604 | 25 |
 | `nano-banana-pro` | $0.1396 | 13.4 |
 | `flux-2-pro` | $0.1042 | 10 |
 | `nano-banana-2` | $0.06979 | 6.7 |
-| `flux-1.1-pro` | $0.05208 | 5 |
 | `gemini-3.1-flash-lite-image` | $0.035 | 3.36 |
 
 Prices are for a standard-resolution (1K) image.

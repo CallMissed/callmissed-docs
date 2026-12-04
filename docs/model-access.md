@@ -136,7 +136,7 @@ When a free-plan user calls a paid model, the API returns:
 ```json
 {
   "error": {
-    "message": "Model 'gpt-5.6-luna' requires a paid plan. See GET /api/v1/models/access for the full list of free-plan models. Upgrade at https://console.callmissed.com/org/plans",
+    "message": "Model 'gpt-6-luna' requires a paid plan. See GET /api/v1/models/access for the full list of free-plan models. Upgrade at https://console.callmissed.com/org/plans",
     "type": "invalid_request_error",
     "code": "model_not_available"
   }
@@ -146,3 +146,5 @@ When a free-plan user calls a paid model, the API returns:
 HTTP status: `403`. The request is refused before any model runs, so it is not billed.
 
 A key whose `allowed_models` list excludes the model gets `403` with `code: "model_not_allowed"` instead, on any plan.
+
+A model ID past its sunset date and its successor count as the same model in that list: a key that lists `gpt-5.5` can call `gpt-6-sol`, and a key that lists `gpt-6-sol` can call `gpt-5.5`, which is answered and billed as `gpt-6-sol`. No other model is added. A list saved with a sunset ID stores its successor instead.

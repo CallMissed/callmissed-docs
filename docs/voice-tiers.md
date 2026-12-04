@@ -1,13 +1,13 @@
 ---
 title: "Voice Agent Plans"
-description: "Run a voice agent on a flat per-minute plan — ₹4, ₹5 or ₹6 a minute (₹8 for Best latency from 30 November 2026) for listening, the language model and the voice — instead of choosing and paying for each model yourself."
+description: "Run a voice agent on a flat per-minute plan — ₹4, ₹5 or ₹8 a minute for listening, the language model and the voice — instead of choosing and paying for each model yourself."
 slug: "voice-tiers"
 breadcrumb: "Voice Agents"
 ---
 
 # Voice Agent Plans
 
-Run a voice agent on a flat per-minute plan — ₹4, ₹5 or ₹6 a minute (₹8 for Best latency from 30 November 2026) for listening, the language model and the voice — instead of choosing and paying for each model yourself.
+Run a voice agent on a flat per-minute plan — ₹4, ₹5 or ₹8 a minute for listening, the language model and the voice — instead of choosing and paying for each model yourself.
 
 ## Overview
 
@@ -19,7 +19,7 @@ The alternative is a **custom stack**: you set `stt_model`, `voice_model` and `t
 | --- | --- | --- | --- | --- |
 | Standard | `t1` | ₹4 (4 credits) | `multilingual` | Natural Indian-language voices at the lowest price |
 | Expressive | `t2` | ₹5 (5 credits) | `multilingual` | Richer, more expressive voices across Indian and world languages |
-| Best latency | `t3` | ₹6 (6 credits); ₹8 (8 credits) for calls that start on or after 30 November 2026, 00:00 IST | `multilingual`, `english` | The fastest replies and the best-sounding voices |
+| Best latency | `t3` | ₹8 (8 credits); ₹6 for calls that started before 30 November 2026 | `multilingual`, `english` | The fastest replies and the best-sounding voices |
 
 Standard speaks with Gnani Timbre v3, with 12 voices that each speak every supported language. See [Voices](/docs/tts-voices).
 

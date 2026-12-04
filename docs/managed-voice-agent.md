@@ -166,7 +166,7 @@ in `Settings` and in `UpdateListen` / `UpdateSpeak`:
 | `listen`: a Deepgram speech-to-text model, e.g. `flux-general-en`, `flux-general-multi`, `nova-3-medical`, `nova-2-phonecall` | `deepgram-<model>`, the same Deepgram model |
 | `speak`: an Aura-2 model, e.g. `aura-2-thalia-en` | `deepgram-aura-2` with voice `thalia` |
 | `speak`: an Aura-1 model, e.g. `aura-asteria-en` | `deepgram-aura-1` with voice `asteria` |
-| `think`: an OpenAI model CallMissed serves under the same name, e.g. `gpt-6-sol`, `gpt-6-luna`, `gpt-5.6-terra` | unchanged |
+| `think`: an OpenAI model CallMissed serves under the same name, e.g. `gpt-6-sol`, `gpt-6-luna` | unchanged |
 
 An id that is already a CallMissed id is never re-routed (`deepgram-nova-3`
 stays `deepgram-nova-3`). Anything else, including `think` models CallMissed does not serve
@@ -719,18 +719,18 @@ unset unless you need them; unset keeps the default.
 | `agent.tts_instructions` | Text, up to 1,000 characters | Plain-English delivery direction, for voices that accept one. |
 | `agent.tts_normalize` | `true`, `false` | Speak numbers, dates, times, money and phone numbers the way a person reads them aloud. |
 | `agent.pronunciations` | Up to 100 entries of `{"word", "say_as"}` | Respellings so the voice says names and jargon correctly. The transcript keeps the original spelling. |
-| `agent.realtime_vad` | `server_vad`, `semantic_vad` | `gpt-realtime` models only. Reply after a set pause, or when the caller's words sound finished. |
-| `agent.realtime_eagerness` | `low`, `medium`, `high`, `auto` | `gpt-realtime` models with `semantic_vad`. How soon to reply. |
-| `agent.realtime_vad_threshold` | 0.0–1.0 (default 0.5) | `gpt-realtime` models with `server_vad`. How loud the caller must be to count as speech. |
-| `agent.realtime_silence_ms` | 200–2000 ms | `gpt-realtime` models with `server_vad`. The pause before the agent replies. |
-| `agent.realtime_noise_reduction` | `near_field`, `far_field` | `gpt-realtime` models only. Cleans the caller's audio before the model hears it. |
-| `agent.realtime_speed` | 0.25–1.5 | `gpt-realtime` models only. Speaking pace. |
+| `agent.realtime_vad` | `server_vad`, `semantic_vad` | `gpt-realtime-2.1*` models only. Reply after a set pause, or when the caller's words sound finished. |
+| `agent.realtime_eagerness` | `low`, `medium`, `high`, `auto` | `gpt-realtime-2.1*` models with `semantic_vad`. How soon to reply. |
+| `agent.realtime_vad_threshold` | 0.0–1.0 (default 0.5) | `gpt-realtime-2.1*` models with `server_vad`. How loud the caller must be to count as speech. |
+| `agent.realtime_silence_ms` | 200–2000 ms | `gpt-realtime-2.1*` models with `server_vad`. The pause before the agent replies. |
+| `agent.realtime_noise_reduction` | `near_field`, `far_field` | `gpt-realtime-2.1*` models only. Cleans the caller's audio before the model hears it. |
+| `agent.realtime_speed` | 0.25–1.5 | `gpt-realtime-2.1*` models only. Speaking pace. |
 | `agent.gpt_live_delegation_recovery` | `true`, `false` | `gpt-live-1` sessions with function tools only. Check caller turns the model never handed to its backend and start that work; each check is billed as a short `gpt-6-luna` request. See [Full-duplex voice](/docs/full-duplex-voice#catching-missed-hand-offs). |
 
 A wrong type, or a choice that is not listed, fails `Settings` with
 `INVALID_SETTINGS`. A number outside its range is used as the nearest end of
 the range. A speaking setting the chosen speech model does not support has no
-effect. A `realtime_*` field on a session that is not on a `gpt-realtime`
+effect. A `realtime_*` field on a session that is not on a `gpt-realtime-2.1*`
 model (including `gpt-live-1`), or any other tuning field on a speech-to-speech
 model, is reported with a `SETTINGS_FIELDS_IGNORED` warning. So is
 `gpt_live_delegation_recovery` on anything but a `gpt-live-1` session with

@@ -32,7 +32,7 @@ The model id picks the backend. You never manage multiple SDKs or keys.
 | `saaras:*`, `whisper`, `gpt-4o-*transcribe*`, `deepgram-*`, `gnani-prisma-*`, `ink-*`, `assemblyai-*`, `inworld-stt-*`, `microsoft-speech-*` | Speech to text |
 | `bulbul:*`, `deepgram-aura-*`, `gpt-4o-mini-tts`, `gnani-timbre-*`, `sonic-*`, `rime-*`, `inworld-tts-*`, `fish-audio-*`, `gradium-*`, `microsoft-neural-*` | Text to speech |
 | `flux-*`, `gpt-image-*`, `nano-banana-*`, … | Image generation |
-| everything else (e.g. `kimi-k2.5`, `gpt-5.6-terra`, `gpt-6-sol`) | Chat completions |
+| everything else (e.g. `kimi-k2.5`, `gpt-6-luna`, `gpt-6-sol`) | Chat completions |
 
 Every id is a plain CallMissed id. One API surface, one key, one bill.
 

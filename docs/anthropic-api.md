@@ -173,7 +173,7 @@ event: message_stop          → stream complete
 
 | Parameter | Type | Required | Description |
 |-----------|------|----------|-------------|
-| `model` | string | Yes | Model ID (e.g. `gpt-5.6-sol`, `sarvam-105b`, `kimi-k2.6`) |
+| `model` | string | Yes | Model ID (e.g. `gpt-6-sol`, `sarvam-105b`, `kimi-k2.6`) |
 | `max_tokens` | integer | Yes | Maximum tokens to generate, `1`–`1,048,576` |
 | `messages` | array | Yes | 1–2,000 `{role, content}` objects. `content` is a string or an array of `text`, `image` (`base64` or `url` source), `document` (`text` source), `tool_use` and `tool_result` blocks. A `tool_result` may hold text, images, text documents and search results, and `is_error`. OpenAI-style `image_url`, `input_audio` and `file` parts are also accepted. Any other block or source type returns `400` naming it |
 | `system` | string or array | No | System prompt (top-level, not in messages); a string or a list of text blocks |
@@ -244,7 +244,7 @@ curl https://api.callmissed.com/anthropic/v1/models \
   "data": [
     {
       "type": "model",
-      "id": "gpt-5.6-sol",
+      "id": "gpt-6-sol",
       "display_name": "GPT-5.6 Sol",
       "created_at": "2023-11-14T22:13:20+00:00",
       "description": "Frontier model for complex professional work. Multimodal, reasoning + tools.",

@@ -120,7 +120,7 @@ curl -X POST https://api.callmissed.com/v1/chat/completions \
 
 | Parameter | Type | Description |
 |-----------|------|-------------|
-| `model` | string | Model ID (e.g. `sarvam-105b`, `gpt-5.6-luna`). Defaults to `sarvam-105b` when omitted |
+| `model` | string | Model ID (e.g. `sarvam-105b`, `gpt-6-luna`). Defaults to `sarvam-105b` when omitted |
 | `messages` | array | **Required.** 1–2,000 `{role, content}` objects. System prompt goes here as `{"role": "system", "content": "..."}`. `content` may be a string or an array of text, image, audio or document parts (see [Vision](#vision-image-input) and [Audio and documents](#audio-and-document-input)) |
 | `stream` | boolean | Enable streaming SSE responses (default `false`) |
 | `stream_options` | object | `{"include_usage": true}` to get token counts in the stream |
@@ -220,10 +220,8 @@ resp = client.chat.completions.create(
 )
 ```
 
-Vision-capable models: `claude-opus-5-5`, `claude-sonnet-5-5`, `claude-haiku-5-5`, `gpt-6.1-sol`, `gpt-6-sol`, `gpt-6-luna`, `gpt-5.6-sol`, `gpt-5.6-terra`, `gpt-5.6-luna`,
-`gpt-5.5`, `gpt-4o`, `gpt-4.1`, `gpt-5-mini`, `grok-4.3`, `gemini-3.8-flash`,
-`gemini-3.7-flash`, `gemini-3.6-flash`, `gemini-3.5-flash`, `gemini-3.5-flash-lite`,
-`gemini-3.1-pro-preview`, `gemini-3.1-flash-lite`, `gemma-4-31b`, `glm-5.3-flash`, `deepseek-v4.1-flash-1017`,
+Vision-capable models: `claude-opus-5-5`, `claude-sonnet-5-5`, `claude-haiku-5-5`, `gpt-6.1-sol`, `gpt-6-sol`, `gpt-6-luna`, `grok-4.3`, `gemini-3.8-flash`,
+`gemini-3.5-flash-lite`, `gemini-3.1-pro-preview`, `gemma-4-31b`, `glm-5.3-flash`, `deepseek-v4.1-flash-1017`,
 `kimi-k2.5`, `kimi-k2.6`, `kimi-k2.7-code`, `kimi-k3.1-pro`.
 
 `GET /v1/models` is authoritative. Read `supports_vision` there rather than
@@ -238,9 +236,8 @@ send base64 to avoid the extra fetch.
 
 ## Audio and Document Input
 
-The Gemini models (`gemini-3.8-flash`, `gemini-3.7-flash`, `gemini-3.6-flash`,
-`gemini-3.5-flash`, `gemini-3.5-flash-lite`, `gemini-3.1-pro-preview`,
-`gemini-3.1-flash-lite`) also take audio and PDF parts:
+The Gemini models (`gemini-3.8-flash`, `gemini-3.5-flash-lite`,
+`gemini-3.1-pro-preview`) also take audio and PDF parts:
 
 ```json
 {"type": "input_audio", "input_audio": {"data": "<base64>", "format": "wav"}}
@@ -277,16 +274,13 @@ Snapshot — `GET /v1/models` is authoritative:
 
 | Model | context_window |
 |-------|----------------|
-| `gpt-5.5`, `gpt-5.6-sol`, `gpt-5.6-terra`, `gpt-5.6-luna`, `gpt-6-sol`, `gpt-6-luna`, `gpt-6.1-sol` | 1,050,000 |
+| `gpt-6-sol`, `gpt-6-luna`, `gpt-6.1-sol` | 1,050,000 |
 | `claude-opus-5-5`, `claude-sonnet-5-5`, `claude-haiku-5-5` | 1,000,000 |
 | `glm-5.3`, `glm-5.3-flash`, `deepseek-v4.1-flash`, `deepseek-v4.1-flash-1017`, `kimi-k3.1-pro` | 1,048,576 |
 | `DeepSeek-V4-Pro`, `DeepSeek-V4-Flash` | 1,000,000 |
-| `gpt-4.1` | 300,000 |
-| `gpt-5-mini` | 400,000 |
 | `kimi-k2.5`, `kimi-k2.6`, `kimi-k2.7-code` | 262,144 |
 | `grok-4.3` | 200,000 |
 | `sarvam-105b`, `gpt-oss-120b`, `gemma-4-31b` | 131,072 |
-| `gpt-4o` | 128,000 |
 | `deepgram-think-fast`, `deepgram-phonellm-mini` | 32,768 |
 | `sarvam-105b-conversations` | 32,000 |
 
@@ -418,8 +412,8 @@ All errors return the OpenAI-compatible envelope:
 | `400` | `region_unavailable` | India-only processing is on and the model is not processed in India |
 | `400` | `context_length_exceeded` | The prompt is longer than the model's context window |
 | `400` | `too_many_tools` | The request sends more tools than the model accepts (128 on the GPT models listed in [Function Calling](/docs/chat-function-calling)) |
-| `400` | `max_tokens_too_small` | `max_tokens` below 3 on `gpt-5.6-luna`, `gpt-6-sol`, `gpt-6-luna` or `gpt-6.1-sol`, or below 16 on `gpt-6.1-sol` when `tools` are sent |
-| `400` | `max_tokens_too_large` | `max_tokens` above the model's `max_output_tokens` (for example 65,536 on the `gemini-*` models, 16,384 on `gpt-4o`, 32,768 on `gpt-4.1`, 128,000 on the GPT-5 and GPT-6 models) |
+| `400` | `max_tokens_too_small` | `max_tokens` below 3 on `gpt-6-sol`, `gpt-6-luna` or `gpt-6.1-sol`, or below 16 on `gpt-6.1-sol` when `tools` are sent |
+| `400` | `max_tokens_too_large` | `max_tokens` above the model's `max_output_tokens` (for example 65,536 on the `gemini-*` models, 128,000 on the GPT-6 models) |
 | `401` | `invalid_api_key` / `api_key_expired` | Missing, malformed or revoked key / expired key |
 | `402` | `insufficient_credits` | Balance exhausted, or already held by your other in-flight requests: each request holds its estimated cost (input plus `max_tokens`, or up to 4,096 output tokens when unset) until it finishes, then is charged its real cost. `X-Credits-Balance` carries the balance |
 | `402` | `budget_exceeded` | The key's own budget cap was reached |

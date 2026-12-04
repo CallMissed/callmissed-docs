@@ -1,13 +1,13 @@
 ---
 title: "Speech to Text"
-description: "Transcribe audio to text across 47 STT models — Indic-first saaras, Cartesia Ink, and Deepgram Nova."
+description: "Transcribe audio to text across 34 STT models — Indic-first saaras, Cartesia Ink, and Deepgram Nova."
 slug: "speech-to-text"
 breadcrumb: "Speech"
 ---
 
 # Speech to Text
 
-Transcribe audio to text across 47 STT models — Indic-first saaras, Cartesia Ink, and Deepgram Nova.
+Transcribe audio to text across 34 STT models — Indic-first saaras, Cartesia Ink, and Deepgram Nova.
 
 :::cards
 /docs/stt-translation | Translation | settings | Transcribe and translate in one call
@@ -16,7 +16,7 @@ Transcribe audio to text across 47 STT models — Indic-first saaras, Cartesia I
 
 ## Overview
 
-Transcribe an audio file into text with any of **47 speech-to-text models**. The default, `saaras:v4`, covers 22 Indian languages plus English with automatic language detection — but the `model` field takes any file-transcription STT id, so you can pick per request.
+Transcribe an audio file into text with any of **34 speech-to-text models**. The default, `saaras:v4`, covers 22 Indian languages plus English with automatic language detection — but the `model` field takes any file-transcription STT id, so you can pick per request.
 
 **Endpoint:** `POST /v1/audio/transcriptions`
 
@@ -311,7 +311,7 @@ curl -X POST https://api.callmissed.com/v1/audio/transcriptions \
 
 ## Deepgram feature parameters
 
-When you select a Deepgram file-transcription model (`deepgram-nova-3`, `deepgram-nova-2`, `deepgram-enhanced`, etc.), these extra form fields are accepted. They are ignored for non-Deepgram models. Model-restricted features are dropped automatically when the chosen model doesn't support them.
+When you select a Deepgram file-transcription model (`deepgram-nova-3`, `deepgram-nova-2-phonecall`, `deepgram-whisper-large`, etc.), these extra form fields are accepted. They are ignored for non-Deepgram models. Model-restricted features are dropped automatically when the chosen model doesn't support them.
 
 | Parameter | Type | Description |
 |-----------|------|-------------|

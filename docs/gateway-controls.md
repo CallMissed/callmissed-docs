@@ -114,7 +114,7 @@ A request for any other model is rejected with `400` before any model is called 
 ```json
 {
   "error": {
-    "message": "Model 'gpt-5.5' is not available with India-only processing. ...",
+    "message": "Model 'gpt-6-sol' is not available with India-only processing. ...",
     "type": "invalid_request_error",
     "code": "region_unavailable"
   }

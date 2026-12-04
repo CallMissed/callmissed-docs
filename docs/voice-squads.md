@@ -138,7 +138,7 @@ Ordered by `position`, then oldest first. **No pagination** — the 12-member ca
 
 `422 A squad holds at most 12 agents. Past that, use a call flow.` · `409 That agent is already in this squad`.
 
-Members share one live call, so every member must run **the same kind of voice pipeline** as the squad's entry agent (all speech-to-text + language model + text-to-speech, or all speech-to-speech models such as `gpt-realtime`) and be on **the same [voice tier](/docs/voice-tiers)**, because a call is billed at one tier. An agent on a managed voice-agent model (`deepgram-voice-*`, or the tier built on one) cannot take over a call from another agent. Each case is a `422` with the reason.
+Members share one live call, so every member must run **the same kind of voice pipeline** as the squad's entry agent (all speech-to-text + language model + text-to-speech, or all speech-to-speech models such as `gpt-realtime-2.1`) and be on **the same [voice tier](/docs/voice-tiers)**, because a call is billed at one tier. An agent on a managed voice-agent model (`deepgram-voice-*`, or the tier built on one) cannot take over a call from another agent. Each case is a `422` with the reason.
 
 ### PATCH / DELETE `/api/v1/voice/squads/members/{member_id}`
 

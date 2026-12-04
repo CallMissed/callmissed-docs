@@ -208,9 +208,9 @@ Advanced agent settings, saved in the agent's `config` with [`PATCH /api/v1/bots
 | `flux_eot_threshold` | 0.5–0.9 | 0.7 | Flux listening models only. How sure the model must be that the caller finished. Higher waits longer and cuts in less. |
 | `flux_eager_eot_threshold` | 0.3–0.9 | 0.4 | Flux listening models only. The agent starts preparing its reply once the model is this sure. Lower is faster. Never above `flux_eot_threshold`: a higher value is lowered to it. |
 
-### Speech-to-speech models (`gpt-realtime` family)
+### Speech-to-speech models (`gpt-realtime-2.1` family)
 
-For `gpt-realtime`, `gpt-realtime-mini`, `gpt-realtime-1.5`, `gpt-realtime-2`, `gpt-realtime-2.1` and `gpt-realtime-2.1-mini`. The model decides when the caller has finished, so the turn-taking keys above do not apply.
+For `gpt-realtime-2.1` and `gpt-realtime-2.1-mini`. The model decides when the caller has finished, so the turn-taking keys above do not apply.
 
 | Key | Values | Default | What it does |
 |-----|--------|---------|--------------|
