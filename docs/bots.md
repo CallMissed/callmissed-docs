@@ -74,7 +74,7 @@ Most of `config` is stored as-is, which is why [Build an agent programmatically]
 | `data_retention_mode` | `"standard"` or `"zdr"` ([Voice data retention](/docs/voice-data-retention)) |
 | `tts_fallbacks` | List of at most 3 `{ "tts_model", "voice" }` objects (`voice` optional). Each `tts_model` must be a voice model that speaks the agent's `language`, each `voice` one of that model's voices; no repeats ([Backup voices](/docs/voice-agent#backup-voices-and-spoken-numbers)) |
 
-Two normalisations happen silently on every write: `commands` and `disabled_tools` come back normalised (lower-cased, de-duplicated) rather than as you sent them, and the retired `voice_fallbacks` key is dropped. Everything else in `config` is stored verbatim.
+Three normalisations happen silently on every write: `commands` and `disabled_tools` come back normalised (lower-cased, de-duplicated) rather than as you sent them, the retired `voice_fallbacks` key is dropped, and a model ID past its sunset date (in `model`, `model_fallbacks`, `voice_model`, `stt_model`, `tts_model` or `tts_fallbacks`) is stored as its successor, the model that already answers and bills for it (see the [changelog](/docs/changelog#deprecated-models-delisted-2026-11-16)). Everything else in `config` is stored verbatim.
 
 ### WhatsApp button actions
 

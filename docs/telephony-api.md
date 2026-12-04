@@ -787,7 +787,7 @@ curl "https://api.callmissed.com/api/v1/telephony/calls/5e6a7b8c-9d0e-1f2a-3b4c-
     "eou_delay_ms": 300,
     "first_audio_ms": 910,
     "total_ms": 4200,
-    "llm_model": "gpt-4o",
+    "llm_model": "gpt-6-luna",
     "tool_calls": null,
     "created_at": "2026-11-17T06:40:12.118000Z"
   }
