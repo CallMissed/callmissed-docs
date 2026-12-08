@@ -17,7 +17,7 @@ Every model CallMissed serves — Indic STT/TTS/LLM, fast direct-routed LLMs, fi
 
 ## Overview
 
-158 models, one OpenAI-compatible API. Same auth, same request shape — change
+124 models, one OpenAI-compatible API. Same auth, same request shape — change
 the `model` field and nothing else.
 
 | Group | What it is |
@@ -25,7 +25,7 @@ the `model` field and nothing else.
 | **Fast LLMs** | Gemma 4 31B, the default for voice agents. |
 | **Indic models** | STT, TTS and LLM built for 22 Indian languages. |
 | **Direct-routed LLMs** | Sub-2s open-weights models: Kimi K2.5/K2.6/K2.7 Code and GPT-OSS. |
-| **First-party** | `gpt-6-*`, `gpt-6.1-sol`, `gpt-5.6-*`, `grok-4.3`, `DeepSeek-V4-*`, realtime voice, plus first-party STT/TTS. Older GPT models are [deprecated](#retired-and-deprecated-models). |
+| **First-party** | `gpt-6-*`, `gpt-6.1-sol`, `grok-4.3`, `DeepSeek-V4-*`, realtime voice, plus first-party STT/TTS. Older GPT models were [delisted](#retired-and-deprecated-models). |
 | **On demand** | [300+ more we deploy on request](#models-on-demand). |
 
 ## Models API
@@ -51,7 +51,7 @@ curl https://api.callmissed.com/api/v1/models/access
 
 Each entry includes `id`, `name`, `description`, `category`, `owned_by`, `context_window`, `max_output_tokens` (only where the model documents an output limit), `pricing` (US$), `free`, `supports_streaming`, `supports_tools`, `supports_reasoning`, `supports_vision`, `zero_data_retention`, `processing` (`"india"`, `"india_preferred"` or `"outside_india"`; see [Data residency](/docs/data-residency)), `hosted_in_india` (kept for compatibility; `true` only when `processing` is `"india"`), `voice_capable` (valid for `POST /v1/voice/sessions`), `voice_agent_only`, and `speed_tier`. A preview model also carries `preview: true`; the field is absent on generally available models. A model that is temporarily unavailable also carries `status: "maintenance"` and a `status_message` naming the alternative. Embedding models add `dimensions`; TTS models add their voice list. The response is `{object: "list", total, data}`.
 
-The OpenAI-compatible listing at `GET /v1/models` (requires `Authorization: Bearer cm_*`) returns the same capability fields plus `context_length` (an alias of `context_window` for OpenAI-style clients), but a **shorter list**: it hides models that are only valid for voice sessions (`gpt-realtime*`, `gpt-live-1`, `deepgram-voice-*`). Use `GET /api/v1/models` for the full catalog. The Anthropic-shape listing at `GET /anthropic/v1/models` returns the same set inside Anthropic's `{data, has_more, first_id, last_id}` envelope.
+The OpenAI-compatible listing at `GET /v1/models` (requires `Authorization: Bearer cm_*`) returns the same capability fields plus `context_length` (an alias of `context_window` for OpenAI-style clients), but a **shorter list**: it hides models that are only valid for voice sessions (`gpt-realtime-2.1*`, `gpt-live-1`, `deepgram-voice-*`). Use `GET /api/v1/models` for the full catalog. The Anthropic-shape listing at `GET /anthropic/v1/models` returns the same set inside Anthropic's `{data, has_more, first_id, last_id}` envelope.
 
 ## Free Plan Models
 
@@ -88,7 +88,7 @@ A free-plan key calling a paid model gets `403 model_not_available` — it is no
 
 The Claude models (`claude-opus-5-5`, `claude-sonnet-5-5`, `claude-haiku-5-5`) are the exception: they need the Pro plan or higher. A free or Starter key gets `403 model_not_available` with the message `Model '<id>' requires the Pro plan or higher. Upgrade at https://console.callmissed.com/org/plans`.
 
-All other models — including `kimi-k3.1-pro`, `glm-5.3`, `glm-5.3-flash`, `deepseek-v4.1-flash`, `deepseek-v4.1-flash-1017`, `gemma-4-31b`, `deepgram-think-fast`, `deepgram-phonellm-mini`, the `gemini-*` chat models, first-party IDs (`gpt-4o`, `gpt-4.1`, `gpt-5-mini`, `gpt-5.5`, `gpt-5.6-*`, `gpt-6-*`, `gpt-6.1-sol`, `grok-4.3`, `DeepSeek-V4-*`, `gpt-realtime*`, `gpt-live-1`, first-party STT/TTS), the other speech models (`gnani-*`, `ink-*`, `sonic-3.6`, `assemblyai-*`, `inworld-*`, `rime-coda`, `fish-audio-*`, `gradium-*`, `deepgram-flux-tts`, `microsoft-*`), the Deepgram direct line (`deepgram-nova-3`, `deepgram-flux-general-en/multi`, `deepgram-nova-2*`, `deepgram-enhanced*`, `deepgram-base*`, `deepgram-whisper-*`, `deepgram-aura-2`, `deepgram-aura-1`, Deepgram Voice Agent `deepgram-voice-*` ids, the `deepgram-summarize/topics/sentiment/intents` Audio Intelligence features, and the `deepgram-text-summarize/topics/sentiment/intents` Text Intelligence features), and paid image models (`flux-2-pro`, `flux-1.1-pro`, `gpt-image-2.5-*`, `gpt-image-2`, `gpt-image-1.5`, `nano-banana-*`, `gemini-3.1-flash-lite-image`) — require a paid plan (Starter or higher), except Claude models, which need Pro or higher.
+All other models — including `kimi-k3.1-pro`, `glm-5.3`, `glm-5.3-flash`, `deepseek-v4.1-flash`, `deepseek-v4.1-flash-1017`, `gemma-4-31b`, `deepgram-think-fast`, `deepgram-phonellm-mini`, the `gemini-*` chat models, first-party IDs (`gpt-6-*`, `gpt-6.1-sol`, `grok-4.3`, `DeepSeek-V4-*`, `gpt-realtime-2.1*`, `gpt-live-1`, first-party STT/TTS), the other speech models (`gnani-*`, `ink-*`, `sonic-3.6`, `assemblyai-*`, `inworld-*`, `rime-coda`, `fish-audio-*`, `gradium-*`, `deepgram-flux-tts`, `microsoft-*`), the Deepgram direct line (`deepgram-nova-3`, `deepgram-flux-general-en/multi`, `deepgram-nova-2-*` domain variants, `deepgram-whisper-*`, `deepgram-aura-2`, `deepgram-aura-1`, Deepgram Voice Agent `deepgram-voice-*` ids, the `deepgram-summarize/topics/sentiment/intents` Audio Intelligence features, and the `deepgram-text-summarize/topics/sentiment/intents` Text Intelligence features), and paid image models (`flux-2-pro`, `gpt-image-2.5-*`, `nano-banana-*`, `gemini-3.1-flash-lite-image`) — require a paid plan (Starter or higher), except Claude models, which need Pro or higher.
 
 ### Pricing
 
@@ -98,19 +98,12 @@ All models are pay-per-use. Pricing is in US$ at US$1 = ₹96; you pay in credit
 |-------|-------------------|-------------------|
 | `sarvam-105b` | $0.1563 (₹15) | $0.625 (₹60) |
 | `sarvam-105b-conversations` | $0.1563 (₹15) | $0.625 (₹60) |
-| `gpt-5.6-sol` | $4.167 | $20.83 |
-| `gpt-5.6-terra` | $2.083 | $12.5 |
-| `gpt-5.6-luna` | $0.2083 | $1.25 |
 | `gpt-6-sol` | $2.083 | $10.42 |
 | `gpt-6-luna` | $0.1042 | $0.5208 |
 | `gpt-6.1-sol` | $2.083 | $10.42 |
 | `claude-opus-5-5` *(Pro plan and up)* | $4.167 | $20.83 |
 | `claude-sonnet-5-5` *(Pro plan and up)* | $2.083 | $10.42 |
 | `claude-haiku-5-5` *(Pro plan and up)* | $0.1042 ($0.5208 for prompts over 100K tokens) | $0.5208 ($2.604 for prompts over 100K tokens) |
-| `gpt-realtime` | $4.167 | $16.67 |
-| `gpt-realtime-mini` | $0.625 | $2.5 |
-| `gpt-realtime-2` | $4.167 | $25 |
-| `gpt-realtime-1.5` | $4.167 | $16.67 |
 | `gpt-realtime-2.1` | $4.167 | $25 |
 | `gpt-realtime-2.1-mini` | $0.625 | $2.5 |
 | `gpt-live-1` | per-minute only | $0.05208/min *(voice-agent only)* |
@@ -133,10 +126,7 @@ All models are pay-per-use. Pricing is in US$ at US$1 = ₹96; you pay in credit
 | `deepgram-nova-3-pharma` | $0.325 / hour (files), $0.4792 / hour (live voice sessions) |
 | `deepgram-flux-general-en` | $0.4792 / hour |
 | `deepgram-flux-general-multi` | $0.4896 / hour |
-| `deepgram-nova-2` (+ domain variants) | $0.3646 / hour |
-| `deepgram-nova` / `deepgram-whisper-*` | $0.3646 / hour |
-| `deepgram-enhanced` (+ variants) | $1.031 / hour |
-| `deepgram-base` (+ variants) | $0.9063 / hour |
+| `deepgram-nova-2-*` domain variants / `deepgram-whisper-*` | $0.3646 / hour |
 
 | TTS Model | Price |
 |-----------|-------|
@@ -249,11 +239,7 @@ See the [Pricing](/docs/pricing) page for current rates.
 | `deepgram-nova-3` | 45+ incl. `multi` | Flagship general-purpose ASR, keyterm prompting, PII redaction | $0.325 / hour (files); live voice sessions $0.4792 / hour, or $0.5729 / hour with `multi` |
 | `deepgram-nova-3-medical` | English, or `multi` (10 languages) | Clinical / medical terminology | $0.325 / hour (files); live voice sessions $0.4792 / hour, or $0.5729 / hour with `multi` |
 | `deepgram-nova-3-pharma` | English | Drug names and pharmaceutical terminology, keyterm prompting | $0.325 / hour (files), $0.4792 / hour (live voice sessions) |
-| `deepgram-nova-2` | 36 incl. `multi` | High-accuracy ASR + filler-word detection | $0.3646 / hour |
-| `deepgram-nova-2-{meeting,phonecall,finance,conversationalai,voicemail,video,medical,drivethru,automotive,atc}` | English | Domain-tuned Nova-2 variants | $0.3646 / hour |
-| `deepgram-nova` / `-phonecall` / `-medical` | en/es/hi | Legacy Nova-1 | $0.3646 / hour |
-| `deepgram-enhanced` (+ meeting/phonecall/finance) | 13 | Legacy, keyword boosting | $1.031 / hour |
-| `deepgram-base` (+ 6 variants) | 17 | Legacy, high-volume batch | $0.9063 / hour |
+| `deepgram-nova-2-{meeting,phonecall,finance,conversationalai,voicemail,video,drivethru,automotive,atc}` | English | Domain-tuned Nova-2 variants | $0.3646 / hour |
 | `deepgram-whisper-{tiny,base,small,medium,large}` | 99 | Whisper in five sizes, batch transcription | $0.3646 / hour |
 
 ### Text to Speech
@@ -337,7 +323,7 @@ Early access: the provider says request fields and limits may change, and there 
 
 ### Audio Intelligence (Deepgram)
 
-Deepgram Audio Intelligence runs analysis over an uploaded audio file via `POST /v1/audio/intelligence` (English only, 150K input-token limit, 25 MB upload limit). Billed at $0.0003125/1K input + $0.000625/1K output tokens, plus the transcription the analysis runs on at the per-hour rate of the matching `deepgram-*` STT model (e.g. `model=nova-3` bills at the `deepgram-nova-3` rate, $0.3021 / hour).
+Deepgram Audio Intelligence runs analysis over an uploaded audio file via `POST /v1/audio/intelligence` (English only, 150K input-token limit, 25 MB upload limit). Billed at $0.0003125/1K input + $0.000625/1K output tokens, plus the transcription the analysis runs on at the per-hour rate of the matching `deepgram-*` STT model (e.g. `model=nova-3` bills at the `deepgram-nova-3` rate, $0.325 / hour).
 
 | Feature | Model ID | Returns |
 |---------|----------|---------|
@@ -408,35 +394,21 @@ except `kimi-k2.5-fast`, which was never on it and stays paid-only.
 The retired image IDs do not: the free plan has no image model, and a free key
 gets `403 model_not_available`.
 
-**Deprecated, sunset 2026-11-16.** These models are still listed and served as
-themselves until the sunset date. The catalogue marks them with
-`deprecated: true`, `sunset_date` and `successor`, and every API response to a
-request that names one carries `Deprecation`, `Sunset` and
-`Link: <…/changelog>; rel="deprecation"` headers. From 2026-11-16 a request
-that names one is answered by, and billed as, its successor.
+**Delisted on 2026-11-16.** The 34 models deprecated on 2026-10-17 reached
+their sunset date. Their IDs still work: a request that names one is answered
+by, and billed as, its successor. They are no longer listed by
+`GET /api/v1/models` or `GET /v1/models`. The
+[changelog](/docs/changelog#deprecated-models-delisted-2026-11-16) lists each delisted ID and its
+successor.
 
-| Deprecated ID | Successor |
-|---------------|-----------|
-| `gpt-4o`, `gpt-4.1`, `gpt-5.5`, `gpt-5.6-sol`, `gpt-5.6-terra` | `gpt-6-sol` |
-| `gpt-5-mini`, `gpt-5.6-luna` | `gpt-6-luna` |
-| `gemini-3.5-flash`, `gemini-3.6-flash`, `gemini-3.7-flash` | `gemini-3.8-flash` |
-| `gemini-3.1-flash-lite` | `gemini-3.5-flash-lite` |
-| `gpt-realtime`, `gpt-realtime-1.5`, `gpt-realtime-2` | `gpt-realtime-2.1` |
-| `gpt-realtime-mini` | `gpt-realtime-2.1-mini` |
-| `gpt-image-1.5`, `gpt-image-2` | `gpt-image-2.5-flare` |
-| `flux-1.1-pro` | `flux-2-pro` |
-| `deepgram-nova`, `deepgram-nova-2`, `deepgram-enhanced`, `deepgram-base` | `deepgram-nova-3` |
-| `deepgram-nova-medical`, `deepgram-nova-2-medical` | `deepgram-nova-3-medical` |
-| `deepgram-nova-phonecall`, `deepgram-enhanced-phonecall`, `deepgram-base-phonecall` | `deepgram-nova-2-phonecall` |
-| `deepgram-enhanced-meeting`, `deepgram-base-meeting` | `deepgram-nova-2-meeting` |
-| `deepgram-enhanced-finance`, `deepgram-base-finance` | `deepgram-nova-2-finance` |
-| `deepgram-base-conversationalai`, `deepgram-base-voicemail`, `deepgram-base-video` | the matching `deepgram-nova-2-*` model |
-
-Where a successor costs more (for example `gpt-4.1` output, `gemini-3.1-flash-lite`), the request bills at the successor's price from the sunset date; switch earlier to test.
+A model that is deprecated before its sunset date is marked in the catalogue
+with `deprecated: true`, `sunset_date` and `successor`, and every API response
+to a request that names it carries `Deprecation`, `Sunset` and
+`Link: <…/changelog>; rel="deprecation"` headers.
 
 ## Models on Demand
 
-`GET /api/v1/models` lists everything in the catalogue today: **147** model IDs.
+`GET /api/v1/models` lists everything in the catalogue today: **124** model IDs.
 Models marked `status: "maintenance"` return `503` until they are back.
 
 Beyond that we deploy **300+ further models on demand** on CallMissed
@@ -448,17 +420,10 @@ credit balance, no new SDK.
 
 ## First-Party Models
 
-Credit-covered first-party models. Use the bare model ID in API requests — e.g. `gpt-4o`.
+Credit-covered first-party models. Use the bare model ID in API requests — e.g. `gpt-6-sol`.
 
 | Model ID | Type | Notes |
 |----------|------|-------|
-| `gpt-4o` | LLM | Multimodal text + vision, 128K context — *deprecated, sunset 2026-11-16 → `gpt-6-sol`* |
-| `gpt-4.1` | LLM | Long-context (300K) multimodal — *deprecated, sunset 2026-11-16 → `gpt-6-sol`* |
-| `gpt-5-mini` | LLM | Fast reasoning, 400K context — *deprecated, sunset 2026-11-16 → `gpt-6-luna`* |
-| `gpt-5.5` | LLM | GPT-5.5 reasoning flagship, 1.05M context, vision + tools — *deprecated, sunset 2026-11-16 → `gpt-6-sol`* |
-| `gpt-5.6-sol` | LLM | GPT-5.6 flagship, 1.05M context, vision + tools — *deprecated, sunset 2026-11-16 → `gpt-6-sol`* |
-| `gpt-5.6-terra` | LLM | GPT-5.6 balanced intelligence/cost, 1.05M context — *deprecated, sunset 2026-11-16 → `gpt-6-sol`* |
-| `gpt-5.6-luna` | LLM | GPT-5.6 fast + affordable, 1.05M context — *deprecated, sunset 2026-11-16 → `gpt-6-luna`* |
 | `gpt-6-sol` | LLM | GPT-6 frontier reasoning, 1.05M context, vision + tools |
 | `gpt-6-luna` | LLM | GPT-6 efficient, high-volume, 1.05M context |
 | `gpt-6.1-sol` | LLM | GPT-6.1 near-frontier for complex coding and professional work, 1.05M context, vision + tools |
@@ -469,10 +434,6 @@ Credit-covered first-party models. Use the bare model ID in API requests — e.g
 | `kimi-k3.1-pro` | LLM | Moonshot K3.1 Pro, 1M context, vision + tools + reasoning (paid plans only) |
 | `DeepSeek-V4-Pro` | LLM | Flagship DeepSeek reasoning, 1M context, tools (text-only) |
 | `DeepSeek-V4-Flash` | LLM | Fast DeepSeek reasoning, 1M context, tools |
-| `gpt-realtime` | Realtime voice | OpenAI flagship speech-to-speech (10 concurrent), live — *deprecated, sunset 2026-11-16 → `gpt-realtime-2.1`* |
-| `gpt-realtime-mini` | Realtime voice | Lowest-cost realtime, ~3× cheaper than gpt-realtime, live — *deprecated, sunset 2026-11-16 → `gpt-realtime-2.1-mini`* |
-| `gpt-realtime-2` | Realtime voice | Answered by gpt-realtime-2.1 — *deprecated, sunset 2026-11-16 → `gpt-realtime-2.1`* |
-| `gpt-realtime-1.5` | Realtime voice | Pinned 1.5 snapshot of gpt-realtime, live — *deprecated, sunset 2026-11-16 → `gpt-realtime-2.1`* |
 | `gpt-realtime-2.1` | Realtime voice | Latest realtime — better recognition, silence/interrupt handling, live |
 | `gpt-realtime-2.1-mini` | Realtime voice | Distilled low-cost 2.1 realtime, live |
 | `gpt-live-1` | Realtime voice | GPT Live speech-to-speech — audio + text only, 14 voices, $0.05208/min, live |
@@ -486,28 +447,17 @@ See [Credits & Rate Limits](/docs/credits-rate-limits) for per-model USD pricing
 
 ## Full Model Catalog
 
-A curated, representative slice of the **158** models (72 LLM · 50 STT · 25 TTS · 9 image · 2 embedding) served by `GET /api/v1/models` as of the latest deploy — the per-domain variants of the direct Deepgram STT line and the `deepgram-voice-*` managed LLM ids are covered in their own sections above rather than repeated below. For live pricing and capability flags (`supports_vision`, `supports_tools`, `free`), query the API — it always reflects the current catalog.
+A curated, representative slice of the **124** models (57 LLM · 34 STT · 25 TTS · 6 image · 2 embedding) served by `GET /api/v1/models` as of the latest deploy — the per-domain variants of the direct Deepgram STT line and the `deepgram-voice-*` managed LLM ids are covered in their own sections above rather than repeated below. For live pricing and capability flags (`supports_vision`, `supports_tools`, `free`), query the API — it always reflects the current catalog.
 
-### LLM (44 models)
+### LLM (29 models)
 
 | Model ID | Description | Context | Free | Pricing |
 |----------|-------------|---------|------|---------|
 | `sarvam-105b` | 105B MoE. Complex reasoning, agentic tasks, long documents. | 131K | Yes | $0.1563 in / $0.625 out per 1M |
 | `sarvam-105b-conversations` | 105B MoE tuned for conversation and voice. Tool calling. | 32K | Yes | $0.1563 in / $0.625 out per 1M |
-| `gpt-4o` | Multimodal text + vision. | 128K | No | $2.604 in / $10.42 out per 1M |
 | `gemini-3.8-flash` | Fast multimodal flagship. Thinking low/medium/high. | 1M | No | $1.563 in / $7.813 out per 1M |
-| `gemini-3.7-flash` | Fast multimodal. Thinking low/medium/high. | 1M | No | $1.563 in / $7.813 out per 1M |
-| `gemini-3.6-flash` | Fast multimodal. Thinking minimal→high. | 1M | No | $1.563 in / $7.813 out per 1M |
-| `gemini-3.5-flash` | Balanced multimodal workhorse. | 1M | No | $1.563 in / $9.375 out per 1M |
 | `gemini-3.5-flash-lite` | Cheapest 1M-context Gemini. | 1M | No | $0.3125 in / $2.604 out per 1M |
 | `gemini-3.1-pro-preview` | Reasoning-heavy Gemini tier. | 1M | No | $2.083 in / $12.5 out per 1M |
-| `gemini-3.1-flash-lite` | Low-cost multimodal, tool use. | 1M | No | $0.2604 in / $1.563 out per 1M |
-| `gpt-4.1` | Long-context multimodal. Strong instruction following. | 300K | No | $2.083 in / $8.333 out per 1M |
-| `gpt-5-mini` | Fast, affordable reasoning. | 400K | No | $0.2604 in / $2.083 out per 1M |
-| `gpt-5.5` | Reasoning flagship. Vision, tools, prompt caching. | 1.05M | No | $5.208 in / $31.25 out per 1M |
-| `gpt-5.6-sol` | Frontier model for complex professional work. Vision, reasoning, tools. | 1.05M | No | $4.167 in / $20.83 out per 1M |
-| `gpt-5.6-terra` | Balances intelligence and cost. Vision, reasoning, tools. | 1.05M | No | $2.083 in / $12.5 out per 1M |
-| `gpt-5.6-luna` | Cost-sensitive, high-volume workloads. Vision, reasoning, tools. | 1.05M | No | $0.2083 in / $1.25 out per 1M |
 | `gpt-6-sol` | Frontier reasoning for enterprise agents, coding and complex knowledge work. Vision, reasoning, tools. | 1.05M | No | $2.083 in / $10.42 out per 1M |
 | `gpt-6-luna` | Efficient GPT-6 for high-volume, cost-sensitive workloads. Vision, reasoning, tools. | 1.05M | No | $0.1042 in / $0.5208 out per 1M |
 | `gpt-6.1-sol` | Near-Astra performance for complex coding, computer use and professional work at a lower cost. Vision, reasoning, tools. | 1.05M | No | $2.083 in / $10.42 out per 1M |
@@ -529,10 +479,6 @@ A curated, representative slice of the **158** models (72 LLM · 50 STT · 25 TT
 | `gemma-4-31b` | Gemma 4 31B instruct. Fast with thinking off, vision, tools. | 128K | No | $0.3646 in / $0.9375 out per 1M |
 | `deepgram-think-fast` | Deepgram Think-Fast. Early access, built for voice agents. Tools + reasoning (none / minimal / low / medium / high). Text-only. | 32K | No | $0.3646 in / $0.9375 out per 1M |
 | `deepgram-phonellm-mini` | phoneLLM mini (Pipecat). Early access, open-weights, built for voice pipelines. Tools. Text-only. | 32K | No | $0.3646 in / $0.9375 out per 1M |
-| `gpt-realtime` | OpenAI flagship realtime speech-to-speech model — STT + reasoning + function calling + TTS in one. 10 concurrent. | 32K | No | $4.167 in / $16.67 out per 1M • $0.3906/min |
-| `gpt-realtime-mini` | Lowest-cost realtime — same single-model shape as gpt-realtime, ~3× cheaper. 20 concurrent. | 32K | No | $0.625 in / $2.5 out per 1M • $0.1229/min |
-| `gpt-realtime-2` | Newest realtime with stronger tool calling. 32K input, 4K output. | 32K | No | $4.167 in / $25 out per 1M • $0.3906/min |
-| `gpt-realtime-1.5` | Pinned 1.5 snapshot of gpt-realtime. Use when you want version stability. | 32K | No | $4.167 in / $16.67 out per 1M • $0.3906/min |
 | `gpt-realtime-2.1` | Latest realtime speech-to-speech — better alphanumeric recognition, silence/noise + interruption handling. Voice-agent only. | 32K | No | $4.167 in / $25 out per 1M • $0.3906/min |
 | `gpt-realtime-2.1-mini` | Distilled, lower-cost realtime for faster voice interactions. Voice-agent only. | 32K | No | $0.625 in / $2.5 out per 1M • $0.1219/min |
 | `gpt-live-1` | GPT Live speech-to-speech — audio + text in and out, function calling, 14 voices (default `marin`). No image or video input. Voice-agent only. | — | No | $0.05208/min (billed per second) |
@@ -585,17 +531,14 @@ A curated, representative slice of the **158** models (72 LLM · 50 STT · 25 TT
 | `eleven_flash_v2` | ElevenLabs Flash v2 — ultra-low-latency English (~135 ms upstream). | 21+ | No | $0.4167 / 10K chars |
 | `eleven_turbo_v2` | ElevenLabs Turbo v2 — functionally equivalent to Flash v2 (which is faster); English only. | 21+ | No | $0.4167 / 10K chars |
 
-### Image Generation (9 models)
+### Image Generation (6 models)
 
 | Model ID | Description | Free | Pricing |
 |----------|-------------|------|---------|
 | `flux-2-pro` | Flux 2 Pro. Flagship BFL fidelity. | No | $0.1042 / image |
-| `flux-1.1-pro` | Flux 1.1 Pro. Fast, production-grade. | No | $0.05208 / image |
 | `gpt-image-2.5-sunburst` | Most capable generation + editing. Inpainting, quality tiers to `max`. | No | $0.2604 / image |
 | `gemini-3.1-flash-lite-image` | Low-cost text-to-image with reference edits. 1K resolution. | No | $0.035 / image |
 | `gpt-image-2.5-flare` | Fast, high-quality everyday generation. On-image text + edits. | No | $0.2604 / image |
-| `gpt-image-2` | Accurate on-image text rendering. | No | $0.2604 / image |
-| `gpt-image-1.5` | Precise image editing. Strong logo/face preservation. | No | $0.2604 / image |
 | `nano-banana-2` | Fast multimodal image generation. | No | $0.06979 / image |
 | `nano-banana-pro` | Flagship typography and fidelity. | No | $0.1396 / image |
 

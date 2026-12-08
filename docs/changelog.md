@@ -9,6 +9,16 @@ breadcrumb: "Resources"
 
 Latest updates, new features, and improvements to the CallMissed API.
 
+## December 2026
+
+### Key model lists accept the successor of a sunset model (2026-12-05)
+
+- **An API key's `allowed_models` list now treats a model ID past its sunset date and its successor as the same model.** A key that lists `gpt-5.5` can call `gpt-6-sol`, and a key that lists `gpt-6-sol` can call `gpt-5.5`; before, the successor was refused with `403 model_not_allowed` even though the listed ID already ran as it. No other model is added to a key. Lists saved with a sunset ID now store the successor, and keys saved before were moved the same way. See [model access](/docs/model-access#error-handling).
+
+### Saved agents name the model that runs (2026-12-04)
+
+- **An agent, agent version, number override, experiment arm, prompt version or preset saved with a model ID past its sunset date now stores the successor ID**, the model that already answered and billed for it, so reading it back shows what runs. Agents saved before were moved to the successor the same way. Nothing changes in how they behave or what they cost. Requests that send the old ID are still accepted. The [delisted IDs](#deprecated-models-delisted-2026-11-16) and their successors are listed below.
+
 ## November 2026
 
 ### Campaign time zone follows the workspace (2026-11-19)
@@ -27,6 +37,48 @@ Latest updates, new features, and improvements to the CallMissed API.
 - **CRM change webhooks.** Eighteen new events, `contact|company|lead|deal|task|note` × `created|updated|deleted`, sent for every change whoever made it, with a `source` field and the full record. See [Webhooks](/docs/webhooks#crm-record-events).
 - **Call transcript by call id.** `GET /api/v1/telephony/calls/{call_id}/transcript` (`format=json|txt|srt`, scope `telephony:read`). See [Telephony](/docs/telephony-api#transcripts).
 - New guide: [Connect your CRM](/docs/connect-your-crm).
+
+### Deprecated models delisted (2026-11-16)
+
+- **The 34 models deprecated on 2026-10-17 reached their sunset date and are no longer listed** by `GET /api/v1/models`, `GET /v1/models`, `GET /anthropic/v1/models`, `GET /api/v1/models/access`, `GET /api/v1/voice/models` or the pricing pages. Their IDs still work: a request that names one is answered by, and billed at the price of, the successor below, and the response `model` field keeps the ID you sent. Switch to the successor ID to see the price you pay in the catalogue.
+- The catalogue is now 124 models (57 LLM, 34 speech-to-text, 25 text-to-speech, 6 image, 2 embedding). The free tier is unchanged at 11 models.
+
+| Delisted ID | Answered and billed by |
+|-------------|------------------------|
+| `gpt-4o` | `gpt-6-sol` |
+| `gpt-4.1` | `gpt-6-sol` |
+| `gpt-5.5` | `gpt-6-sol` |
+| `gpt-5.6-sol` | `gpt-6-sol` |
+| `gpt-5.6-terra` | `gpt-6-sol` |
+| `gpt-5-mini` | `gpt-6-luna` |
+| `gpt-5.6-luna` | `gpt-6-luna` |
+| `gemini-3.5-flash` | `gemini-3.8-flash` |
+| `gemini-3.6-flash` | `gemini-3.8-flash` |
+| `gemini-3.7-flash` | `gemini-3.8-flash` |
+| `gemini-3.1-flash-lite` | `gemini-3.5-flash-lite` |
+| `gpt-realtime` | `gpt-realtime-2.1` |
+| `gpt-realtime-1.5` | `gpt-realtime-2.1` |
+| `gpt-realtime-2` | `gpt-realtime-2.1` |
+| `gpt-realtime-mini` | `gpt-realtime-2.1-mini` |
+| `gpt-image-1.5` | `gpt-image-2.5-flare` |
+| `gpt-image-2` | `gpt-image-2.5-flare` |
+| `flux-1.1-pro` | `flux-2-pro` |
+| `deepgram-nova` | `deepgram-nova-3` |
+| `deepgram-nova-2` | `deepgram-nova-3` |
+| `deepgram-enhanced` | `deepgram-nova-3` |
+| `deepgram-base` | `deepgram-nova-3` |
+| `deepgram-nova-medical` | `deepgram-nova-3-medical` |
+| `deepgram-nova-2-medical` | `deepgram-nova-3-medical` |
+| `deepgram-nova-phonecall` | `deepgram-nova-2-phonecall` |
+| `deepgram-enhanced-phonecall` | `deepgram-nova-2-phonecall` |
+| `deepgram-base-phonecall` | `deepgram-nova-2-phonecall` |
+| `deepgram-enhanced-meeting` | `deepgram-nova-2-meeting` |
+| `deepgram-base-meeting` | `deepgram-nova-2-meeting` |
+| `deepgram-enhanced-finance` | `deepgram-nova-2-finance` |
+| `deepgram-base-finance` | `deepgram-nova-2-finance` |
+| `deepgram-base-conversationalai` | `deepgram-nova-2-conversationalai` |
+| `deepgram-base-voicemail` | `deepgram-nova-2-voicemail` |
+| `deepgram-base-video` | `deepgram-nova-2-video` |
 
 ### Legacy voice WebSocket removed (2026-11-11)
 
