@@ -101,6 +101,7 @@ AI-powered communication APIs to deploy WhatsApp chatbots and voice call agents.
 - [Telephony API](telephony-api.md)
 - [Call Handling API](call-handling-api.md)
 - [Campaigns API](voice-campaigns.md)
+- [Pre-recorded calls](prerecorded-calls.md)
 - [Caller ID pools](caller-id-pools.md)
 - [Bring Your Own Telephony](bring-your-own-telephony.md)
 - [Migrate from Twilio](migrate-from-twilio.md)

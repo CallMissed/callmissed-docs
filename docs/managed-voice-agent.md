@@ -148,8 +148,13 @@ A model id the voice agent cannot serve fails `Settings` with an
 `INVALID_SETTINGS` error naming it; it is never swapped for another model.
 If a servable stack still cannot start (for example, a voice that is not a
 speaker of the chosen model), the session runs on a backup stack. You get a
-`STACK_SUBSTITUTED` warning naming the models in use, and the session is billed
-for those models.
+`STACK_SUBSTITUTED` warning naming the models in use. Speech-to-text and
+text-to-speech are billed at the lower of the rates of the models in use and
+the models you chose.
+When the speech-to-text or text-to-speech provider you chose is at capacity
+as the session starts, the session can start on another provider that speaks
+your language, with a voice of the same gender. You get a `STACK_ROUTED`
+warning naming the models in use, billed the same way.
 
 ## Settings (Deepgram-compatible)
 
@@ -494,7 +499,7 @@ Common `Warning` codes: `INVALID_UPDATE`, `THINK_UPDATE_FAILED`,
 `UNKNOWN_MESSAGE`, `DUPLICATE_SETTINGS` (native only), `INVALID_JSON`
 (`UNPARSABLE_CLIENT_MESSAGE` on converse), `MESSAGE_TOO_LARGE`,
 `AUDIO_CHUNK_TOO_LARGE` (the frame is dropped), `PROMPT_TOO_LONG`,
-`STACK_SUBSTITUTED`, `CONTEXT_TRUNCATED`, `CONTEXT_TOO_LONG`,
+`STACK_SUBSTITUTED`, `STACK_ROUTED`, `CONTEXT_TRUNCATED`, `CONTEXT_TOO_LONG`,
 `CONTEXT_UPDATE_FAILED`, `BACKGROUND_SOUND_UNAVAILABLE`,
 `BACKCHANNEL_UNAVAILABLE`, `IDLE_TIMEOUT_APPROACHING`,
 `THINK_REQUEST_FAILED`, `SPEAK_REQUEST_FAILED`, `THINK_FALLBACK_UNAVAILABLE`,
