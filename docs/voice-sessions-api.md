@@ -18,7 +18,7 @@ The Voice Session API provides a two-step flow for voice agent interactions:
 
 Audio flows over WebRTC; on this API the REST endpoints handle session metadata, token issuance, usage tracking and transcript storage.
 
-Each session runs the voice stack you select. Model ids are checked when you create the session: an id the voice agent cannot serve is rejected with `422` (the error lists the supported ids), and a model under maintenance is rejected with `503`. If the selected stack still cannot be started when the call connects, the call runs on a backup stack instead of failing, and usage and [`/cost`](#session-cost) record the model that actually served it. `voice_fallbacks` is no longer a request field.
+Each session runs the voice stack you select. Model ids are checked when you create the session: an id the voice agent cannot serve is rejected with `422` (the error lists the supported ids), and a model under maintenance is rejected with `503`. If the selected stack still cannot be started when the call connects, the call runs on a backup stack instead of failing, and usage and [`/cost`](#session-cost) record the model it is billed as: the one that served it, or the one you chose when that rate is lower. `voice_fallbacks` is no longer a request field.
 
 If you would rather stream audio straight to us over a plain WebSocket — no WebRTC and no client SDK — use the [Managed Voice Agent](/docs/managed-voice-agent) instead. This page covers the WebRTC session API, which remains the right choice for browser calls with adaptive bitrate.
 
@@ -173,7 +173,7 @@ curl https://api.callmissed.com/v1/voice/sessions/{id} \
 
 Response contains everything from the create response **except** `ws_url` and `token` — those are issued once at creation (they come back as empty strings).
 
-If a part of the requested speech stack (speech recognition, LLM or voice) could not be started, the call is served with a backup for that part only, and `metadata.stack_substitution` records it: `requested_llm` / `requested_stt_model` / `requested_tts_model`, the `served_llm` / `served_stt_model` / `served_tts_model` that ran, and `failed` (the parts replaced). Usage is billed for the models that served.
+If a part of the requested speech stack (speech recognition, LLM or voice) could not be started, the call is served with a backup for that part only, and `metadata.stack_substitution` records it: `requested_llm` / `requested_stt_model` / `requested_tts_model`, the `served_llm` / `served_stt_model` / `served_tts_model` that ran, and `failed` (the parts replaced). Usage is billed for the models that served, except that a replaced speech recognition or voice part is billed at the lower of the served and requested model's rate.
 
 When the agent sent a WhatsApp message on the call, or said or promised one, `metadata.message_check` records whether each message really went out. It reads `{"state": "pending"}` until WhatsApp has had time to report (a few minutes after the call ends, at most about 15), then:
 
@@ -257,7 +257,7 @@ curl https://api.callmissed.com/v1/voice/sessions/{id}/cost \
   -H "Authorization: Bearer cm_your_api_key"
 ```
 
-The AI cost of a session, one line per `(service, model)` pair it actually used — so a call that ran on a backup stack shows the model that served it. Credits are what was actually charged.
+The AI cost of a session, one line per `(service, model)` pair it actually used — so a call that ran on a backup stack shows the model it was billed as. Credits are what was actually charged.
 
 ```json
 {
@@ -272,7 +272,7 @@ The AI cost of a session, one line per `(service, model)` pair it actually used 
 }
 ```
 
-Items are ordered STT, LLM, TTS. A metered call also carries a `voice_platform_fee` line, listed last, whose `audio_seconds` are the billed call seconds: the flat ₹1 a minute [platform fee](/docs/voice-tiers#custom-stack-billing) on a metered call. This covers the AI layer only; phone-carrier charges for a call on a rented number are billed separately.
+Items are ordered STT, LLM, TTS. A metered call also carries a `voice_platform_fee` line, listed last, whose `audio_seconds` are the billed call seconds: the flat ₹1 a minute [platform fee](/docs/voice-tiers#custom-stack-billing) on a metered call. A [pre-recorded call](/docs/prerecorded-calls) carries a `prerecorded_call` line, listed first, for its recorded part at ₹2 a minute. This covers the AI layer only; phone-carrier charges for a call on a rented number are billed separately.
 
 ## WhatsApp Messages
 

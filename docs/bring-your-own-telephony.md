@@ -52,6 +52,7 @@ Both paths converge: once a number is in CallMissed, whether rented or imported,
 | **Twilio** | SIP trunk (Elastic SIP Trunking) | Yes | Self-serve |
 | **Plivo** (your own account) | SIP trunk (Zentrunk) | Yes | Self-serve |
 | **Vobiz** | SIP trunk | Yes | Self-serve |
+| **Telnyx** (your own account) | SIP trunk (FQDN connection) | Yes | Self-serve |
 | **Custom SIP** | SIP trunk (any provider) | Manual entry | Self-serve |
 | **Exotel** | Media stream (Voicebot applet) | Yes | Self-serve, inbound only |
 | **Smartflo** (Tata) | Media stream (Voice Bot) | Yes | Self-serve, inbound only |
@@ -147,6 +148,28 @@ CallMissed creates a SIP credential and a trunk on your Vobiz account. Outbound 
 ## Import your numbers
 
 Your Vobiz numbers are listed for import. Each imported number is assigned to the trunk we created, so its inbound calls reach your agent.
+:::
+
+## Telnyx (your own account)
+
+Connects as a **SIP trunk** in your own Telnyx account.
+
+:::steps
+## Get your Telnyx API key
+
+In [Telnyx Mission Control](https://portal.telnyx.com), open **API Keys** and create an API v2 key. Copy it: it is shown only once.
+
+## Enter the details in CallMissed
+
+Choose **Telnyx (your account)** and paste the API key. It is verified against Telnyx before anything is stored.
+
+## We provision the trunk
+
+CallMissed creates an outbound voice profile and a SIP connection on your Telnyx account. Outbound calls authenticate with the connection's credentials, and its inbound calls are pointed at our SIP endpoint. We only accept inbound calls from Telnyx's published signalling addresses.
+
+## Import your numbers
+
+Your Telnyx numbers are listed for import. Each imported number is moved onto the connection we created, so its inbound calls reach your agent. Calls are billed to your Telnyx account, so check the voice profile's allowed destinations and channel limit in Mission Control.
 :::
 
 ## Smartflo (Tata Tele)
@@ -290,6 +313,7 @@ Everything the dashboard wizard does is also available with your `cm_` key. Base
 | `twilio` | `account_sid` (required, `AC` + 32 hex), `auth_token` (required), `api_key_sid` and `api_key_secret` (optional, together) |
 | `plivo_byo` | `auth_id` (required), `auth_token` (required) |
 | `vobiz` | `auth_id` (required), `auth_token` (required), `inbound_allowed_addresses` (required, list of public IPs/CIDRs Vobiz sends your inbound calls from, up to 200) |
+| `telnyx_byo` | `api_key` (required, a Telnyx API v2 key) |
 | `smartflo` | `api_token` (required) |
 | `exotel` | `account_sid` (required), `api_key` (required), `api_token` (required) |
 | `custom_sip` | `address` (required, bare host, optional `:port`), `transport` (`auto`/`udp`/`tcp`/`tls`, default `tcp`), `auth_username` (required), `auth_password` (required), `numbers` (list of `+E.164`, up to 200), `inbound_allowed_addresses` (list of public IPs/CIDRs, up to 200), `inbound_auth_username` and `inbound_auth_password` (optional, together, password at least 12 characters). At least one of `inbound_allowed_addresses` or the inbound credential pair is required |

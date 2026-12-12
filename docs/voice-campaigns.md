@@ -64,9 +64,10 @@ A brand-new campaign is a `draft`, and `draft` cannot jump straight to `running`
 | `quiet_hours_start` | integer 0–23 | No | Earliest local hour a call may be placed. Default `9` |
 | `quiet_hours_end` | integer 1–24 | No | Latest local hour. Must be after the start. Default `21` |
 | `max_attempts` | integer 1–5 | No | Retries per contact. Default `3` |
-| `dial_mode` | `preview` \| `power` \| `parallel` | No | Default `power` |
+| `dial_mode` | `preview` \| `power` \| `parallel` \| `concurrent` | No | Default `power` |
 | `pace_seconds` | integer 5–3600 | No | Seconds between calls in `power` mode. Default `30` |
 | `parallel_lines` | integer 1–5 | No | Calls at once in `parallel` mode. Default `1` |
+| `max_concurrent_calls` | integer 1–5000 | No | Most calls on the line at once in `concurrent` mode. Default `1` |
 | `amd_enabled` | boolean | No | Detect an answering machine. Off by default |
 | `amd_mode` | `classic` \| `full_greeting` \| `off` | No | How a machine is detected while `amd_enabled` is on. Unset uses the agent's own `amd_mode`, else `classic`. See [Answering-machine detection](#answering-machine-detection) |
 | `voicemail_template_id` | uuid | No | Voicemail to leave on a machine. Omit to detect and hang up |
@@ -74,12 +75,15 @@ A brand-new campaign is a `draft`, and `draft` cannot jump straight to `running`
 | `dlt_header` | string (≤32) | No | The DLT header / caller ID these calls go out under |
 | `dlt_template_id` | string (≤64) | No | DLT content template ID, if you registered one |
 | `dlt_consent_ref` | string (≤128) | No | Your reference to the recorded consent these calls rely on |
+| `call_mode` | `ai` \| `prerecorded` \| `prerecorded_ai` | No | `ai` (default) holds a conversation. The other two play a script. See [Pre-recorded calls](/docs/prerecorded-calls) |
+| `script_id` | uuid | With a pre-recorded `call_mode` | The [call script](/docs/prerecorded-calls#scripts) to play |
+| `keypress_map` | object | No | What each key does on a pre-recorded call. See [Keypresses](/docs/prerecorded-calls#keypresses) |
 
 Contacts with an Indian (+91) number are additionally only dialled between 10:00 and 21:00 IST, whatever the campaign's quiet hours say (TRAI TCCCPR 2018, default customer preference). Contacts outside that window stay pending and are picked up when it opens.
 
 A campaign that carries only transactional calls (TRAI's definition: a call answering a transaction the customer started, within 30 minutes) can skip that window with `"trai_exempt_transactional": true` on create or update. Turning it on needs an owner or admin signed in to the dashboard (an API key gets `403`), a `from_number_id` from the 1600 or 1601 series that is declared for automated calls on the Numbers page, and no caller ID pool, or it returns `422`. The window applies again as soon as the campaign calls from any other number. Your campaign's own quiet hours still apply. Sending `false` turns it off, and any `campaigns:write` caller can do that.
 
-A `bot_id`, `from_number_id` or `voicemail_template_id` your account does not own returns `404`. A calling window that is empty or wraps midnight returns `422`, and so does `parallel_lines` above 1 in the same request as a non-parallel `dial_mode`.
+A `bot_id`, `from_number_id` or `voicemail_template_id` your account does not own returns `404`. A calling window that is empty or wraps midnight returns `422`, and so does `parallel_lines` above 1 in the same request as a non-parallel `dial_mode`, or `max_concurrent_calls` above 1 with a mode other than `concurrent`.
 
 ```bash
 curl -X POST https://api.callmissed.com/api/v1/voice-campaigns \
@@ -113,6 +117,7 @@ curl -X POST https://api.callmissed.com/api/v1/voice-campaigns \
   "dial_mode": "power",
   "pace_seconds": 45,
   "parallel_lines": 1,
+  "max_concurrent_calls": 1,
   "amd_enabled": false,
   "amd_mode": null,
   "created_at": "2026-09-20T09:00:00Z",
@@ -127,8 +132,11 @@ curl -X POST https://api.callmissed.com/api/v1/voice-campaigns \
 | `preview` | Nothing is dialled until a person approves each contact, one at a time | A human should see who is next before the phone rings |
 | `power` | One call at a time, `pace_seconds` apart | The default. Steady, predictable pacing |
 | `parallel` | Up to `parallel_lines` calls at once; the first answer wins | Long lists where most calls go unanswered |
+| `concurrent` | Keeps up to `max_concurrent_calls` calls on the line; every answered call gets its own agent | Large lists you want worked through quickly |
 
-`parallel_lines` above 1 requires `dial_mode: "parallel"`. Switching a parallel campaign to another mode silently resets it to 1 line, so a `power` campaign never carries stale concurrency.
+`parallel_lines` above 1 requires `dial_mode: "parallel"`. Switching a parallel campaign to another mode silently resets it to 1 line, so a `power` campaign never carries stale concurrency. `max_concurrent_calls` works the same way with `concurrent`.
+
+A `concurrent` campaign tops itself up every few seconds: as calls end, new ones start until `max_concurrent_calls` are on the line again. It never goes past the share of your plan's concurrent-call limit that campaigns may use (some lines are always kept free for your other calls, and your running campaigns share the rest), and new calls start at a steady rate rather than all at once. Calling hours, the do-not-call list, retries and answering-machine detection apply to each call exactly as in `power` mode.
 
 ## Answering-machine detection
 
@@ -267,6 +275,7 @@ Returns the calls this campaign has on the wire right now — each with the cont
   "dial_mode": "parallel",
   "pace_seconds": 30,
   "parallel_lines": 2,
+  "max_concurrent_calls": 1,
   "active_calls": [
     {
       "call_id": "b41f...",
