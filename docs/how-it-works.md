@@ -36,7 +36,7 @@ The model id picks the backend. You never manage multiple SDKs or keys.
 
 Every id is a plain CallMissed id. One API surface, one key, one bill.
 
-Need a model that isn't in the catalog? We deploy 300+ more on demand — see
+Need a model that isn't in the catalog? We deploy more models on request — see
 [Models on demand](/docs/models#models-on-demand).
 
 ## One Credit Currency

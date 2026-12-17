@@ -11,7 +11,7 @@ Convert text to natural-sounding speech — Indic, English and multilingual TTS 
 
 ## Overview
 
-The Text to Speech API converts text into audio with any of **10 TTS models**. The default, `bulbul:v3`, has 37 voices across 11 Indian languages. `bulbul:v4-flash` is a lower-latency, lower-cost alternative with 222 persona voices across 9 Indian languages and Hinglish.
+The Text to Speech API converts text into audio with any of **19 TTS models** (the catalogue lists 25; six more speak only inside voice agents, see below). The default, `bulbul:v3`, has 37 voices across 11 Indian languages. `bulbul:v4-flash` is a lower-latency, lower-cost alternative with 222 persona voices across 9 Indian languages and Hinglish.
 
 Two models are on the **free tier**: `bulbul:v3` and `bulbul:v4-flash`. The retired `aura-2-en`, `aura-2-es` and `melotts` IDs still work and stay free; they are answered by `deepgram-aura-2` (same voices) and `gpt-4o-mini-tts` — see [Retired and deprecated models](/docs/models#retired-and-deprecated-models).
 
@@ -220,7 +220,7 @@ Six more TTS models (`rime-coda`, `inworld-tts-2`, `inworld-tts-2-flash`, `fish-
 | Direct the emotion in words | `gpt-4o-mini-tts` with `instructions` |
 | Indian languages, warm delivery | `bulbul:v3` with `temperature` 0.9–1.0 |
 | Pauses and hesitation in text | `deepgram-aura-2` (90 voices, many tagged expressive/cheerful) |
-| Lowest cost | `deepgram-aura-1` or `bulbul:v4-flash` |
+| Lowest cost | `deepgram-aura-1` for English, `bulbul:v4-flash` for Indian languages |
 | Narration and long-form audio (preview) | `mai-voice-2.1` |
 | Live calls on a Microsoft AI voice (preview) | `mai-voice-2.1-flash` |
 
