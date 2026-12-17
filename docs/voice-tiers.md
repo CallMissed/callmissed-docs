@@ -55,6 +55,8 @@ curl -X PATCH https://api.callmissed.com/api/v1/bots/b1f2c3d4-5678-90ab-cdef-123
 
 On a plan, the agent's own `stt_model`, `voice_model`, `tts_model` and `tts_provider` are **ignored**, not merged — a half-overridden plan would no longer match its price. `voice` and `language` stay yours. [`POST /api/v1/bots/validate-config`](/docs/bots) reports a finding when a config sets both.
 
+If the plan's speech-to-text or voice provider is at capacity when a call starts, on `t1` or `t2` the call can start on another provider that hears or speaks its language. The voice moves only to one of the same gender in that language; otherwise the call keeps the plan's voice. The plan's language model and per-minute price never change.
+
 To move an agent back to a custom stack, remove the key:
 
 ```bash

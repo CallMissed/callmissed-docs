@@ -1,13 +1,13 @@
 ---
 title: "Models"
-description: "Every model CallMissed serves — Indic STT/TTS/LLM, fast direct-routed LLMs, first-party flagships, realtime voice and image — through one OpenAI-compatible API, plus 300+ more we deploy on demand."
+description: "Every model CallMissed serves — Indic STT/TTS/LLM, fast direct-routed LLMs, first-party flagships, realtime voice and image — through one OpenAI-compatible API, plus more models we deploy on request."
 slug: "models"
 breadcrumb: "LLM & AI"
 ---
 
 # Models
 
-Every model CallMissed serves — Indic STT/TTS/LLM, fast direct-routed LLMs, first-party flagships, realtime voice and image — through one OpenAI-compatible API, plus 300+ more we deploy on demand.
+Every model CallMissed serves — Indic STT/TTS/LLM, fast direct-routed LLMs, first-party flagships, realtime voice and image — through one OpenAI-compatible API, plus more models we deploy on request.
 
 :::cards
 /docs/model-access | Model Access by Plan | key | Free, Starter, Pro, Enterprise, Scale, Business, and Corporate model tiers
@@ -23,10 +23,10 @@ the `model` field and nothing else.
 | Group | What it is |
 |-------|------------|
 | **Fast LLMs** | Gemma 4 31B, the default for voice agents. |
-| **Indic models** | STT, TTS and LLM built for 22 Indian languages. |
+| **Indic models** | Speech-to-text for 22 Indian languages, plus text-to-speech and LLMs built for Indian languages (see the TTS table below for each voice model's languages). |
 | **Direct-routed LLMs** | Sub-2s open-weights models: Kimi K2.5/K2.6/K2.7 Code and GPT-OSS. |
 | **First-party** | `gpt-6-*`, `gpt-6.1-sol`, `grok-4.3`, `DeepSeek-V4-*`, realtime voice, plus first-party STT/TTS. Older GPT models were [delisted](#retired-and-deprecated-models). |
-| **On demand** | [300+ more we deploy on request](#models-on-demand). |
+| **On demand** | [More models we deploy on request](#models-on-demand). |
 
 ## Models API
 
@@ -249,7 +249,7 @@ See the [Pricing](/docs/pricing) page for current rates.
 | `deepgram-aura-2` | en/es/de/fr/nl/it/ja | 90+ (thalia default) | $0.3125 / 10K chars |
 | `deepgram-aura-1` | English | 12 (asteria default) | $0.1563 / 10K chars |
 | `deepgram-flux-tts` | 42 (149 GA voices in 10 languages, 117 Early Access voices in 32) | 266 (priya default) | $0.4688 / 10K chars |
-| `gpt-4o-mini-tts` | Multilingual steerable | 6 OpenAI voices | $0.2083 / 10K chars |
+| `gpt-4o-mini-tts` | Multilingual steerable | 13 OpenAI voices | $0.2083 / 10K chars |
 | `mai-voice-2.1` **Preview** | 23 languages | 97 (en-in-priya default; `hi-in-arjun` for Hindi) | $0.2292 / 10K chars |
 | `mai-voice-2.1-flash` **Preview** | 23 languages | 97, low latency for live calls | $0.1563 / 10K chars |
 | `eleven_v4` | 91 incl. 12 Indian languages | 21 premade + any ElevenLabs voice ID (sarah default) | $0.8333 / 10K chars |
@@ -411,7 +411,7 @@ to a request that names it carries `Deprecation`, `Sunset` and
 `GET /api/v1/models` lists everything in the catalogue today: **124** model IDs.
 Models marked `status: "maintenance"` return `503` until they are back.
 
-Beyond that we deploy **300+ further models on demand** on CallMissed
+Beyond that we deploy **more models on request** on CallMissed
 infrastructure. Send the model you need and your expected throughput to
 `sales@callmissed.com`. Once deployed it appears in your `GET /api/v1/models`
 response with a plain CallMissed ID and published per-token pricing, on the

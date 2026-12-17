@@ -100,7 +100,7 @@ Individual request records, newest first.
 | `days` | `integer` | No | `1 <= days <= 90`, default `7`. Ignored when `start` or `end` is present |
 | `start` | `datetime` | No | ISO-8601 UTC |
 | `end` | `datetime` | No | ISO-8601 UTC |
-| `service` | `string` | No | One of `llm`, `stt`, `tts`, `image`, `search`, `embedding`, `bot`, `whatsapp_message`, `whatsapp_call`, `telephony_call`, `voice_tier_call` (the flat per-minute charge for a call on a priced voice tier, billed instead of the per-component `stt`/`llm`/`tts` rows), `voice_platform_fee` (the ₹1 per-minute platform fee on a metered call, billed beside its `stt`/`llm`/`tts` rows) |
+| `service` | `string` | No | One of `llm`, `stt`, `tts`, `image`, `search`, `embedding`, `bot`, `whatsapp_message`, `whatsapp_call`, `telephony_call`, `voice_tier_call` (the flat per-minute charge for a call on a priced voice tier, billed instead of the per-component `stt`/`llm`/`tts` rows), `voice_platform_fee` (the ₹1 per-minute platform fee on a metered call, billed beside its `stt`/`llm`/`tts` rows), `prerecorded_call` (the ₹2 per-minute charge for the recorded part of a [pre-recorded call](/docs/prerecorded-calls)) |
 | `model` | `string` | No | At most 255 characters. Exact model id |
 | `api_key_id` | `UUID` | No | Restrict to one key |
 | `status` | `string` | No | `ok` or `error` (`error` means a status code of 400 or above) |
@@ -200,10 +200,10 @@ curl https://api.callmissed.com/v1/credits/balance \
 ```
 
 ```json
-{ "balance": 1843.25 }
+{ "balance": 1843.25, "free_balance": 843.25, "paid_balance": 1000.0 }
 ```
 
-`balance` is in credits (1 credit = ₹1). Errors use the OpenAI envelope, e.g. `401 invalid_api_key`.
+All three are in credits (1 credit = ₹1). `balance` is the total. `free_balance` is credits you did not pay for (signup bonus, coupons, staff grants); usage spends them first. `paid_balance` is credits you bought, and it is the only balance that can pay for phone numbers. Errors use the OpenAI envelope, e.g. `401 invalid_api_key`.
 
 ## Errors
 

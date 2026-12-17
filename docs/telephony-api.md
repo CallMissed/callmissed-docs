@@ -11,7 +11,7 @@ Rent phone numbers in India and other countries (India needs KYC), link them to 
 
 ## Overview
 
-The Telephony API is a full lifecycle for **CallMissed Numbers**: pick a country, submit an India KYC (compliance) application if you want an Indian number, search available numbers, **buy** one (a paid action that draws your real credit balance), manage it, and place outbound **PSTN** calls answered by your AI voice agent.
+The Telephony API is a full lifecycle for **CallMissed Numbers**: pick a country, submit an India KYC (compliance) application if you want an Indian number, search available numbers, **buy** one (a paid action that draws your paid credits), manage it, and place outbound **PSTN** calls answered by your AI voice agent.
 
 **Base path:** `https://api.callmissed.com/api/v1/telephony`
 
@@ -157,7 +157,7 @@ Once `status` is `accepted`, the application's `plivo_compliance_id` field holds
 
 `GET /numbers/countries` · scope `telephony:read`
 
-The countries you can buy numbers in, India first. `available: false` means the country is listed but not open for purchase yet.
+The countries you can buy numbers in, India first. `available: false` means the country is listed but not open for purchase yet. `carriers` lists who sells numbers there: pass its `id` as `provider` when you search and buy. Telnyx appears only for India, and only once it is open.
 
 ```bash
 curl https://api.callmissed.com/api/v1/telephony/numbers/countries \
@@ -166,8 +166,14 @@ curl https://api.callmissed.com/api/v1/telephony/numbers/countries \
 
 ```json
 [
-  { "country_iso": "IN", "calling_code": "91", "available": true },
-  { "country_iso": "US", "calling_code": "1", "available": true }
+  {
+    "country_iso": "IN", "calling_code": "91", "available": true,
+    "carriers": [{ "id": "plivo", "available": true }, { "id": "telnyx", "available": true }]
+  },
+  {
+    "country_iso": "US", "calling_code": "1", "available": true,
+    "carriers": [{ "id": "plivo", "available": true }]
+  }
 ]
 ```
 
@@ -242,6 +248,7 @@ Search for numbers before buying. Rates are returned **after** your tenant marku
 | `type` | `local` / `mobile` / `tollfree` | — |
 | `pattern` | digit substring to match (max 32 chars) | — |
 | `limit` | 1–20 | 20 |
+| `provider` | `plivo` / `telnyx`. Telnyx sells Indian `local` and `mobile` numbers only | `plivo` |
 
 ```bash
 curl "https://api.callmissed.com/api/v1/telephony/numbers/search?country_iso=IN&type=local&pattern=80802&limit=10" \
@@ -253,7 +260,7 @@ curl "https://api.callmissed.com/api/v1/telephony/numbers/search?country_iso=IN&
 ```json
 [
   {
-    "number": "+919309963483",
+    "number": "+919876543210",
     "number_type": "local",
     "country": "IN",
     "region": "Mumbai",
@@ -274,7 +281,7 @@ curl "https://api.callmissed.com/api/v1/telephony/numbers/search?country_iso=IN&
 
 ## 4. Buy a Number
 
-Rent one of the searched numbers. This is a **paid action**: the first month (rental plus 18% GST, plus any one-time `setup_credits`) is drawn from your **real (paid) credit balance**. The signup bonus does **not** cover the purchase; if your paid balance is short, you get a `402` telling you to top up. Renewals are different. They draw on your whole credit balance, free credits included (see [Billing](#billing)).
+Rent one of the searched numbers. This is a **paid action**: the first month (rental plus 18% GST, plus any one-time `setup_credits`) is drawn from your **paid credits**, on any plan. Free credits (signup bonus, coupons, staff grants) never pay for a number. If your paid credits are short, you get a `402` with the detail `Phone numbers can only be paid with paid credits. Top up to continue.` Renewals follow the same rule (see [Billing](#billing)).
 
 `POST /numbers` · scope `telephony:write` (owner/admin for JWT)
 
@@ -282,9 +289,12 @@ Rent one of the searched numbers. This is a **paid action**: the first month (re
 
 | Field | Type | Required | Notes |
 |-------|------|----------|-------|
-| `e164` | string | Yes | The number to buy, e.g. `+919309963483` |
+| `e164` | string | Yes | The number to buy, e.g. `+919876543210` |
 | `country_iso` | string | No | The number's country, as searched. Default `IN` |
-| `compliance_application_id` | string | Indian numbers, and numbers with `compliance_required: true` | The `plivo_compliance_id` of your **accepted** application for that country and number type. Ignored for numbers that need no documents |
+| `compliance_application_id` | string | Indian numbers, and numbers with `compliance_required: true` | The `plivo_compliance_id` of your **accepted** application for that country and number type. Ignored for numbers that need no documents. For a `telnyx` number, the approved Telnyx KYC reference our team gives you |
+| `provider` | string | No | `plivo` (default) or `telnyx`: the carrier you searched with |
+
+**Telnyx numbers (India).** Telnyx sells local and mobile numbers in four districts (Mumbai City, Gurugram, Noida, Bangalore) for calls within India. Each needs KYC approved by Telnyx first: business registration, GST and PAN certificates, MoA/AoA, signatory proof and a service-area PIN. Email `support@callmissed.com` to start it; we give you the KYC reference to buy with. A purchase Telnyx is still vetting returns the number with `status: "pending"`: it is paid for and reserved, starts ringing when Telnyx completes the order, and is refunded if Telnyx turns it down, if the order is still not complete after 14 days, or if you release it while it is `pending` (that cancels the order).
 
 The purchase runs in a strict, money-safe order: for an Indian number it verifies your KYC application is accepted (else `409`), confirms the number is still available and prices it live (else `422`), deducts the rental credits, and only then rents the number. If the rent fails, the credits are refunded automatically.
 
@@ -294,7 +304,7 @@ curl -X POST https://api.callmissed.com/api/v1/telephony/numbers \
   -H "Authorization: Bearer cm_your_api_key" \
   -H "Content-Type: application/json" \
   -d '{
-    "e164": "+919309963483",
+    "e164": "+919876543210",
     "compliance_application_id": "your-accepted-compliance-reference"
   }'
 ```
@@ -308,7 +318,7 @@ resp = httpx.post(
     f"{BASE}/numbers",
     headers=headers,
     json={
-        "e164": "+919309963483",
+        "e164": "+919876543210",
         "compliance_application_id": "your-accepted-compliance-reference",
     },
 )
@@ -329,7 +339,7 @@ else:
 {
   "id": "9c2b7e30-1d8a-4c5f-9b3d-2f4a6e8b1c2d",
   "tenant_id": "1a2b3c4d-5e6f-7a8b-9c0d-1e2f3a4b5c6d",
-  "e164": "+919309963483",
+  "e164": "+919876543210",
   "country_iso": "IN",
   "number_type": "local",
   "status": "active",
@@ -354,11 +364,11 @@ else:
 
 | Code | Meaning |
 |------|---------|
-| `200` | Number rented and active |
-| `402` | Insufficient **real** balance — top up to buy |
+| `200` | Number rented and active (a Telnyx number can still be `pending`, see above) |
+| `402` | Insufficient paid credits — top up to buy |
 | `403` | Missing `telephony:write` scope, or JWT caller is not an owner/admin |
 | `409` | KYC not accepted, you already hold this number, or (outside India) the number needs documents and no accepted application for its country and type was given |
-| `422` | Number no longer available, `e164` is malformed or not from `country_iso`, or the country is not offered |
+| `422` | Number no longer available, `e164` is malformed or not from `country_iso`, the country is not offered, or `provider` is `telnyx` outside India or before Telnyx is open |
 | `503` | The country is listed but not open for purchase yet |
 | `404` | Telephony not enabled for your tenant |
 
@@ -424,7 +434,7 @@ curl -X DELETE "https://api.callmissed.com/api/v1/telephony/numbers/{number_id}?
   -H "Authorization: Bearer cm_your_api_key"
 ```
 
-`confirm=true` is **required** — releasing a number is permanent, stops its monthly rental charge, and is **not refunded**. Requires `telephony:write` (owner/admin for JWT). Returns `204 No Content` on success, `400` if `confirm` is omitted, and `404` if the number is not found or not owned by your tenant.
+`confirm=true` is **required** — releasing a number is permanent, stops its monthly rental charge, and is **not refunded**. Requires `telephony:write` (owner/admin for JWT). Returns `204 No Content` on success, `400` if `confirm` is omitted, `404` if the number is not found or not owned by your tenant. Releasing a Telnyx number that is still `pending` cancels its order and refunds what you paid for it; it returns `409` if Telnyx completed the order at that moment (release it again once it shows `active`) and `502` if the order could not be cancelled right now.
 
 ### Renew a number now
 
@@ -433,7 +443,7 @@ curl -X POST "https://api.callmissed.com/api/v1/telephony/numbers/{number_id}/re
   -H "Authorization: Bearer cm_your_api_key"
 ```
 
-Pays the next monthly rental straight away instead of waiting for the automatic renewal. It works for a `suspended` number, which is reactivated immediately, and for an `active` number whose `renewal_date` is within the next 7 days. The charge is `rental_credits`, drawn from your whole credit balance (free credits included), and `renewal_date` moves forward 30 days. Requires `telephony:write` (owner/admin for JWT). Returns the updated number (`200`), `402` if your balance can't cover the rental, `409` if the number is not due for renewal, and `404` if the number is not found or not owned by your tenant.
+Pays the next monthly rental straight away instead of waiting for the automatic renewal. It works for a `suspended` number, which is reactivated immediately, and for an `active` number whose `renewal_date` is within the next 7 days. The charge is `rental_credits`, drawn from your paid credits only (free credits never pay for numbers), and `renewal_date` moves forward 30 days. Requires `telephony:write` (owner/admin for JWT). Returns the updated number (`200`), `402` if your paid credits can't cover the rental, `409` if the number is not due for renewal, and `404` if the number is not found or not owned by your tenant.
 
 A suspended number carries `release_on`, the date it is released if the rental is still unpaid. It is `null` for every other status.
 
@@ -474,6 +484,7 @@ Originate an outbound PSTN call from one of your **active** numbers. Link a `bot
 | `variables` | object | No | Per-call `{{token}}` values, merged over the agent's declared input-variable defaults and rendered into its greeting and prompt. Up to 50 entries; keys match `^[a-zA-Z_][a-zA-Z0-9_]{0,63}$`; each value ≤ 200 characters |
 | `status_callback_url` | string (≤ 2048) | No | A public `https` URL we `POST` this call's lifecycle payload to on every status change — the same shape as the account-level `call.*` [webhook](/docs/webhooks) events. Internal or private addresses are refused with `400` |
 | `send_digits` | string (≤ 32) | No | Keys pressed for you once the callee answers, for example an extension or PIN. Characters `0-9`, `*`, `#`, and `w` (a 0.5 second wait). Anything else is refused with `422` |
+| `call_mode` | `ai` \| `prerecorded` \| `prerecorded_ai` | No | Play a recorded script instead of opening with a conversation, with `script_id` and an optional `keypress_map`. `variables` fill its placeholders. See [Pre-recorded calls](/docs/prerecorded-calls#a-single-pre-recorded-call) |
 
 ```bash
 curl -X POST https://api.callmissed.com/api/v1/telephony/calls \
@@ -611,7 +622,7 @@ A malformed `analysis` or `sort` returns `422`.
 | `view_id` | A saved call view: its filters apply, and its columns become the analysis columns. Also needs `crm_views:read` | — |
 | `columns` | Comma-separated analysis fields (up to 12) to export instead of every field, in that order | — |
 
-The window between `from` and `to` can be at most 90 days (`422` otherwise). With `campaign_id` there is no window limit: leave out `from` and `days` to get every call the campaign placed, however old. The file holds at most 50,000 rows; export a shorter window for more.
+The window between `from` and `to` can be at most 90 days (`422` otherwise). With `campaign_id` there is no window limit: leave out `from` and `days` to get every call the campaign placed, however old. A CSV file holds at most 500,000 rows and an xlsx file at most 50,000; export a shorter window for more.
 
 **Header styles.** `readable` is written for a person opening the file. `raw` is the stable machine format; use it when code reads the file. The default depends on who is calling: an API key gets `raw`, the file integrations have read since this endpoint shipped, while the console and the `export_call_results` agent tool default to `readable`. (Note, 2026-11-13: the 2026-11-12 release briefly made `readable` the API default as well; that is reverted. Pass `header_style` explicitly if your code must not depend on the default.)
 
@@ -904,12 +915,12 @@ Every `telephony:write` action also requires an **owner/admin** role when called
 
 | Charge | When |
 |--------|------|
-| **Number rental** | Monthly, in credits, per active number (`rental_credits`, 18% GST included). The first month is paid from your **real** balance, not the signup bonus. Each renewal on `renewal_date` draws on your whole credit balance, free credits included. |
+| **Number rental** | Monthly, in credits, per active number (`rental_credits`, 18% GST included). The first month and every renewal on `renewal_date` are paid from your **paid credits** only, on any plan. Free credits never pay for numbers. |
 | **Call usage** | Reserved when a call is placed, then settled to the real cost from the call record after the call completes. |
 
 Releasing a number stops its monthly rental charge (no refund for the current period). Ensure sufficient credits before buying numbers or placing calls, or those calls return `402`.
 
-**Renewal reminders.** For the 7 days before a number's `renewal_date`, the account owner gets one email a day if the credit balance can't cover the rentals due. If a renewal still can't be paid, the number is suspended (calls stop) and you get a daily reminder until it is renewed or released at `release_on`. Add credits or pick a plan, then call [renew](#renew-a-number-now) to bring it back immediately.
+**Renewal reminders.** For the 7 days before a number's `renewal_date`, the account owner gets one email a day if your paid credits can't cover the rentals due. If a renewal still can't be paid, the number is suspended (calls stop) and you get a daily reminder until it is renewed or released at `release_on`. Top up your paid credits, then call [renew](#renew-a-number-now) to bring it back immediately.
 
 ## Webhooks
 

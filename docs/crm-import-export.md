@@ -277,7 +277,7 @@ Streams `text/csv` with `Content-Disposition: attachment; filename="contacts-YYY
 
 | Entity | Columns |
 | --- | --- |
-| `contact` | `id, name, email, phone, company_id, whatsapp_opt_in, email_opt_in, sms_opt_in, consent_source, created_at, updated_at` |
+| `contact` | `id, name, email, phone, company_id, whatsapp_opt_in, email_opt_in, sms_opt_in, consent_source, voice_opt_in, voice_consent_source, voice_consent_at, tags, created_at, updated_at` |
 | `company` | `id, name, domain, phone, website, industry, size, notes, created_at, updated_at` |
 | `deal` | `id, title, value, currency, status, pipeline_id, stage_id, contact_id, company_id, owner_user_id, expected_close_date, closed_at, last_activity_at, created_at, updated_at` |
 
@@ -313,7 +313,7 @@ curl -X POST https://api.callmissed.com/api/v1/crm/csv/inspect \
     { "header": "Notes", "field": null, "source": null }
   ],
   "unresolved": ["Notes"],
-  "importable_fields": ["id", "name", "email", "phone", "company_id", "company_domain", "whatsapp_opt_in", "email_opt_in", "sms_opt_in", "consent_source"],
+  "importable_fields": ["id", "name", "email", "phone", "company_id", "company_domain", "whatsapp_opt_in", "email_opt_in", "sms_opt_in", "consent_source", "voice_opt_in", "voice_consent_source"],
   "detected_encoding": "utf-8",
   "detected_delimiter": ","
 }
@@ -385,7 +385,7 @@ A matched row is updated, never duplicated. A contact row with none of `id`, `ph
 
 | Entity | Accepted columns |
 | --- | --- |
-| `contact` | `id, name, email, phone, company_id, company_domain, whatsapp_opt_in, email_opt_in, sms_opt_in, consent_source` |
+| `contact` | `id, name, email, phone, company_id, company_domain, whatsapp_opt_in, email_opt_in, sms_opt_in, consent_source, voice_opt_in, voice_consent_source` |
 | `company` | `id, name, domain, phone, website, industry, size, notes` |
 | `deal` | `id, title, value, currency, status, pipeline_id, stage_id, contact_id, company_id, owner_user_id, expected_close_date` |
 
