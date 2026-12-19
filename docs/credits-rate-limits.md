@@ -19,7 +19,6 @@ web search. Credits do not expire.
 | Grant | Amount |
 |-------|--------|
 | Signup bonus (once per account) | 1,000 credits |
-| Free plan, monthly | 100 credits |
 | Starter, monthly | 550 credits your first month, then 500 a month |
 | Pro, monthly | 6,000 credits your first month, then 5,000 a month |
 | Enterprise, monthly | 26,000 credits your first month, then 20,000 a month |
@@ -27,6 +26,19 @@ web search. Credits do not expire.
 | Business, monthly | 1,30,000 credits your first month, then 1,10,000 a month |
 | Corporate, monthly | 2,60,000 credits your first month, then 2,30,000 a month |
 | Top-up | Any amount from 10 to 50,000 credits, at ₹1 per credit |
+
+### Free and paid credits
+
+Your balance is made of two kinds of credits. **Free credits** are the signup
+bonus, coupons, staff grants and any other credit you did not buy. **Paid
+credits** come from top-ups and from plans you pay for. Both are worth the same
+per credit.
+
+- Usage (LLM, STT, TTS, calls, images, web search) spends free credits first,
+  then paid credits.
+- Phone numbers are different: buying a number and renewing it can only be paid
+  with paid credits, on any plan. Free credits never pay for a number. If your
+  paid credits are short, the request returns `402` and asks you to top up.
 
 Usage is always metered. There is no unlimited tier — Pro and above remove the
 monthly call caps, not the per-call credit cost.

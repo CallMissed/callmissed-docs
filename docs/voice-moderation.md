@@ -37,12 +37,15 @@ curl -X PATCH https://api.callmissed.com/api/v1/bots/{bot_id}/config \
 
 | Field | Type | Meaning |
 | --- | --- | --- |
-| `enabled` | boolean | Speak the disclosure before the greeting |
-| `text` | string, 1-300 characters | The sentence to speak. Omit it for a short neutral default |
+| `enabled` | boolean | `true` speaks it on every call. `false` turns it off, outbound calls included. Omitted: outbound calls only |
+| `text` | string, 1-300 characters | The sentence to speak. Omit it for the default below |
+| `business_name` | string, up to 100 characters | Who outbound calls say they are calling on behalf of. Omit it to use your workspace name. Agencies: set your client's name |
 
+- **Outbound calls disclose by default.** Every call your agent places (campaigns, calls placed through the API, callbacks and follow-up calls) opens with "Hi, this is an AI assistant calling on behalf of" and the agent's `business_name`, or your workspace name when that is not set, unless the agent's `ai_disclosure` sets `"enabled": false`. If you set `text`, that sentence is spoken instead.
+- **Inbound calls** speak it only when `enabled` is `true`. Without `text` they hear a short neutral sentence.
 - The disclosure is spoken once per call, ahead of the [recording notice](/docs/voice-agent) when the call is recorded, whether the call opens on the greeting, a call menu or a queue hold.
 - It is spoken as written, before anything else the agent says.
-- **New agents** created from the starter template have it turned on. Existing agents are not changed; turn it off with `{ "unset": ["ai_disclosure"] }` or `"enabled": false`.
+- **New agents** created from the starter template have it turned on for every call. To turn it off, set `"enabled": false`. Removing the setting with `{ "unset": ["ai_disclosure"] }` keeps it on for outbound calls.
 
 ## Moderation
 

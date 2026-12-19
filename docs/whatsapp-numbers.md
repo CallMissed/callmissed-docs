@@ -116,7 +116,7 @@ curl https://api.callmissed.com/api/v1/whatsapp/phone_numbers/9c2b7e30-1d8a-4c5f
 {
   "phone_id": "9c2b7e30-1d8a-4c5f-9b3d-2f4a6e8b1c2d",
   "phone_number_id": "1234567890",
-  "display_phone_number": "+91 9309963483",
+  "display_phone_number": "+91 98765 43210",
   "health_status": { "can_send_message": "AVAILABLE" },
   "health_checked_at": "2026-09-30T08:15:00Z",
   "quality_rating": "GREEN",

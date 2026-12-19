@@ -324,15 +324,22 @@ Two tools are added to every call and cannot be removed.
 
 ### `end_call`
 
-Lets the agent hang up when the conversation is genuinely finished — the caller
-says goodbye, the request is resolved, or the caller has gone silent despite
-check-ins. It takes an optional `reason` for your logs and an `unresponsive`
-flag for the silence case.
+Lets the agent hang up when the conversation is finished: the caller asks to end
+the call or confirms they are done, your prompt says the call is complete (for
+example, the last step of a script), or the caller has gone silent despite
+check-ins. After a bare goodbye such as "bye", the agent asks once whether to
+end the call before hanging up. The agent understands the caller in their own
+language, so this works the same in every language. It takes an optional
+`reason` for your logs and an `unresponsive` flag for the silence case.
 
-A server-side check refuses `end_call` on a call that is only seconds old or
-where the caller has not spoken yet, so a model that reaches for it too early is
-told to keep going. That check is not something the system prompt can talk its
-way past.
+A server-side check refuses `end_call` until the caller has spoken, and refuses
+an `unresponsive` hang-up while the caller spoke recently, so a model that
+reaches for it too early is told to keep going. That check is not something the
+system prompt can talk its way past.
+
+To make an agent end the call at a fixed point in a script, say so in its
+prompt, for example: "After the customer gives feedback or says they don't want
+to, thank them and end the call."
 
 ### `transfer_to_human`
 

@@ -45,6 +45,9 @@ Authorization: Bearer cm_your_api_key
   "sms_opt_in": false,
   "consent_source": "checkout_form",
   "consent_updated_at": "2026-08-04T10:00:00Z",
+  "voice_opt_in": false,
+  "voice_consent_source": null,
+  "voice_consent_at": null,
   "whatsapp_bsuid": null,
   "whatsapp_parent_bsuid": null,
   "whatsapp_username": null,
@@ -68,6 +71,9 @@ Authorization: Bearer cm_your_api_key
 | `whatsapp_opt_in`, `email_opt_in`, `sms_opt_in` | `boolean` | Consent per channel. Default `false` |
 | `consent_source` | `string \| null` | Where consent was captured, in your own words |
 | `consent_updated_at` | `datetime \| null` | **Server-managed.** Stamped when any opt-in flag or `consent_source` changes |
+| `voice_opt_in` | `boolean` | The person agreed to be called. A [campaign](/docs/voice-campaigns#consent-to-be-called) with `require_voice_consent` calls only these contacts. Default `false` |
+| `voice_consent_source` | `string \| null` | Where the call consent was captured, in your own words, e.g. `signed web form` |
+| `voice_consent_at` | `datetime \| null` | **Server-managed.** Stamped when `voice_opt_in` or `voice_consent_source` is written |
 | `external_ids` | `object \| null` | Your own ids for this person in other systems, one per system: `{"hubspot": "123"}` is system `hubspot`, id `123`. [Create-or-update](#post-apiv1contactsupsert) matches on them and `?external_id=` finds a contact by one |
 | `lifecycle_stage` | `string \| null` | `subscriber`, `lead`, `qualified`, `opportunity`, `customer` or `churned` |
 | `lead_source` | `string \| null` | Same values as a lead's `source` |
@@ -142,6 +148,8 @@ At least one of `phone`, `email` or `whatsapp_bsuid` is required — `422 a cont
 | `email_opt_in` | `boolean` | No | Default `false` |
 | `sms_opt_in` | `boolean` | No | Default `false` |
 | `consent_source` | `string` | No | At most 64 characters |
+| `voice_opt_in` | `boolean` | No | Default `false`. Set it only when the person agreed to be called |
+| `voice_consent_source` | `string` | No | At most 64 characters |
 | `tags` | `string[]` | No | Up to 20, each at most 40 characters. Trimmed; blanks and repeats dropped |
 
 ```bash
