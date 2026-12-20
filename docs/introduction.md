@@ -23,7 +23,7 @@ CallMissed is an AI Communication Infrastructure platform. Use our APIs to:
 - Deploy **WhatsApp chatbots** with custom knowledge bases
 - Build **AI voice call agents** for inbound calls
 - Create **Smart IVR** flows with AI escalation
-- Call **124 models** — LLM, STT, TTS, realtime voice, image and embeddings — from one endpoint, plus **300+ more we deploy on demand**
+- Call **124 models** — LLM, STT, TTS, realtime voice, image and embeddings — from one endpoint, plus **more models we deploy on request**
 - Use **OpenAI-compatible APIs** — same SDK, just change the base URL
 - Manage **multi-tenant** deployments for your customers
 
