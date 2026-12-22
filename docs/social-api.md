@@ -190,7 +190,10 @@ instead of `page_id`, `name` and `connected_user_id`. An Instagram connection
 carries an expiry — `token_expires_at` is that deadline. Watch it: once it passes,
 calls on that account start returning `401` and the account has to be reconnected
 from your dashboard. Reconnecting is the same one-time flow and keeps the
-account's id, so nothing in your integration changes.
+account's id, so nothing in your integration changes. Once a login has expired and can
+no longer be renewed, the account also carries `reconnect_required_at` (when that
+was found) and `reconnect_reason` (a plain-language reason), and the workspace
+owner gets one email; both fields are `null` again after a reconnect.
 
 ### Set the default account
 

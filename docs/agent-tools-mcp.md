@@ -766,7 +766,7 @@ curl https://api.callmissed.com/api/v1/mcp/catalog
 ```json
 {
   "serverUrl": "https://api.callmissed.com/api/v1/mcp",
-  "protocolVersion": "2025-06-18",
+  "protocolVersion": "2026-07-28",
   "count": 364,
   "categories": { "voice": "Voice and calls", "crm": "CRM" },
   "tools": [
@@ -913,10 +913,22 @@ Every `401` from this endpoint carries a `WWW-Authenticate` header pointing at t
 
 ## Protocol version
 
-The server implements MCP revision `2025-11-25` and also accepts `2025-06-18` and `2025-03-26`. Send the version you speak on every call after initializing:
+The server implements MCP revision `2026-07-28` and also serves `2025-11-25`, `2025-06-18` and `2025-03-26`.
+
+On `2026-07-28` there is no `initialize` handshake. Every request carries its version in `params._meta` and in headers, and `server/discover` returns the supported versions, capabilities and instructions:
+
+```
+MCP-Protocol-Version: 2026-07-28
+Mcp-Method: tools/call
+Mcp-Name: list_contacts
+```
+
+Send `Mcp-Name` on `tools/call`, `prompts/get` and `resources/read`. A header that does not match the body returns `400` with error code `-32020`. An unknown method returns `404` with `-32601`.
+
+On the earlier revisions, call `initialize` first and send the agreed version on every call after it:
 
 ```
 MCP-Protocol-Version: 2025-06-18
 ```
 
-Omit the header and the server assumes `2025-03-26`, per the specification. Send a version it does not support and the call returns `400`. Batched requests are not accepted, because the `2025-06-18` revision removed them, so send one request object per POST.
+Omit the header and the server assumes `2025-03-26`, per the specification. Send a version it does not support and the call returns `400` with error code `-32022` and the list of supported versions in `error.data.supported`. Batched requests are not accepted, because the `2025-06-18` revision removed them, so send one request object per POST.

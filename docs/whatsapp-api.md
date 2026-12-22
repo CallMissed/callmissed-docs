@@ -167,6 +167,8 @@ curl https://api.callmissed.com/api/v1/whatsapp/accounts \
     "account_restriction_reason": null,
     "payment_setup_complete": true,
     "is_active": true,
+    "reconnect_required_at": null,
+    "reconnect_reason": null,
     "created_at": "2026-04-19T12:00:00Z"
   }
 ]
@@ -184,6 +186,8 @@ curl https://api.callmissed.com/api/v1/whatsapp/accounts \
 | `account_restriction_reason` | string, nullable | Set when Meta restricts the account, null otherwise |
 | `payment_setup_complete` | boolean | `false` means Meta has no payment method on the WABA and sends will fail |
 | `is_active` | boolean | Whether the account is live on your workspace |
+| `reconnect_required_at` | datetime, nullable | Set when WhatsApp stopped accepting this account's connection for good. Sending and template sync stop until you connect the account again (same signup flow), which sets it back to `null`. The workspace owner gets one email per occurrence |
+| `reconnect_reason` | string, nullable | Plain-language reason, set together with `reconnect_required_at` |
 | `created_at` | datetime | ISO 8601 UTC |
 
 ### Refresh an account from Meta
