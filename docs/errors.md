@@ -83,6 +83,8 @@ A request that fails schema validation returns `422` with `detail` as a list of 
 | `model_under_maintenance` | 503 | The model is temporarily out of service |
 | `region_unavailable` | 400 | India-only processing is on and the model, or every model in a `models` fallback list, is not processed in India. See [Gateway controls](/docs/gateway-controls) |
 
+`budget_exceeded` and `payment_method_required` apply only to calls that spend credits. Reads that spend nothing (`GET /v1/models`, `GET /v1/credits/balance`, `GET /v1/usage/summary`, `GET /v1/usage/logs`) keep working with that key, so you can see what was spent.
+
 ## Notice header
 
 While an account is inside its grace period for adding a payment method, successful responses carry `X-CallMissed-Notice: payment_method_required; deadline=YYYY-MM-DD; …`. Add a payment method before that date; after it, the same calls return `402 payment_method_required`.

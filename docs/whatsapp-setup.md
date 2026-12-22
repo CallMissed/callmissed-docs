@@ -75,6 +75,8 @@ CallMissed exchanges the code for a business token, saves the account and number
     "account_restriction_reason": null,
     "payment_setup_complete": true,
     "is_active": true,
+    "reconnect_required_at": null,
+    "reconnect_reason": null,
     "created_at": "2026-04-19T12:00:00Z"
   },
   "phone_number": {

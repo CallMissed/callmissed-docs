@@ -360,7 +360,8 @@ live. The model only ever sees the names and descriptions, and can only reach a
 number you listed.
 
 - The caller hears hold music while the person's phone rings, for up to 30
-  seconds. The music stops as soon as they answer, or when the attempt fails.
+  seconds, or `transfer_ring_timeout_seconds` (15-80) if you set it. The music
+  stops as soon as they answer, or when the attempt fails.
 - `transfer_mode: "warm"` (the default) has the agent introduce the caller and
   the reason for the call, both listening, then leave. `"cold"` connects them
   straight away. `"cold_refer"` hands the call to your phone carrier instead
@@ -369,9 +370,12 @@ number you listed.
   overrides `transfer_mode` for them only:
   `{"name": "Billing", "phone": "+919812345679", "description": "", "mode": "cold_refer"}`.
 - If nobody answers, the caller is returned to the agent and a callback request
-  is recorded for your team instead.
+  is recorded for your team instead. After two unanswered transfers on one call,
+  or `transfer_max_attempts` (1-5), the agent only offers a callback.
 - The transferred leg is billed like any outbound call minute from your
-  workspace's number. The agent's own session ends with `end_reason`
+  workspace's number, and ends after one hour, or after
+  `transfer_max_duration_seconds` (300-3600). Credits for that length are held
+  while it runs and the unused part is returned. The agent's own session ends with `end_reason`
   `transferred`.
 - On a call the agent placed, the transferred call still ends at the agent's
   maximum call duration.
