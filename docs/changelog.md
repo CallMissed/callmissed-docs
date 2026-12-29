@@ -11,6 +11,30 @@ Latest updates, new features, and improvements to the CallMissed API.
 
 ## December 2026
 
+### GPT-6.3 Astra, GPT-6.2 Sol, GPT-6.1 Terra, Claude Opus 5.6 and Sonnet 5.6 (2026-12-29)
+
+- **Five new models**, all with a 1M-class context window, up to 128,000 output tokens, image input, tool calling and reasoning. Prices are per 1M tokens (input / cached input / output):
+  - `gpt-6.3-astra`: $8.333 / $0.4167 / $41.67. OpenAI's flagship reasoning model for complex coding, visual design and research.
+  - `gpt-6.2-sol`: $2.083 / $0.1042 / $10.42. For everyday work, from coding to agents at scale.
+  - `gpt-6.1-terra`: $1.042 / $0.05208 / $5.208. Fast and efficient, for visual reasoning, computer use and writing.
+  - `claude-opus-5-6` (Pro plan and up): $4.167 / $0.2083 / $20.83.
+  - `claude-sonnet-5-6` (Pro plan and up): $2.083 / $0.1042 / $10.42.
+- **GPT prompts over 272K input tokens** bill input and cache at 2x and output at 1.5x, for the whole request.
+- **Reasoning.** `gpt-6.3-astra` and `gpt-6.2-sol` take `low` to `xhigh` and always reason; `gpt-6.1-terra` also takes `none`. The Claude models take `low` to `max`. See [API Speed](/docs/api-speed#3-reasoning-effort-by-model).
+- **Voice agents** can use `gpt-6.1-terra`, `claude-opus-5-6` and `claude-sonnet-5-6`, but not `gpt-6.3-astra` or `gpt-6.2-sol`.
+- **Data retention.** Anthropic keeps requests to `claude-opus-5-6` and its responses for 30 days.
+- **Schema failures on Claude 5.6.** An answer that never matches your schema ends with `finish_reason: "length"` on chat completions and `stop_reason: "schema_enforcement_failed"` on `/v1/messages`.
+- No existing model is removed and no default changes. The catalogue is now 127 models (60 LLM).
+
+### DeepSeek V4.1 Flash 1214 (2026-12-29)
+
+- **New model: `deepseek-v4.1-flash-1214`**, the December 14 snapshot of DeepSeek V4.1 Flash. 1,048,576-token context window, image input, tool calling and streaming. It reasons at `"high"` by default and `reasoning_effort: "none"` switches thinking off. $0.427 per 1M input tokens, $1.771 per 1M output, $0.0104 per 1M cached input. Paid plans only.
+- **It replaces the older DeepSeek Flash models, which are no longer listed.** `DeepSeek-V4-Flash`, `deepseek-v4.1-flash` and `deepseek-v4.1-flash-1017` still work: requests that name them are answered by, and billed at the price of, `deepseek-v4.1-flash-1214`.
+- **Price.** Nothing changes for the two V4.1 IDs. For `DeepSeek-V4-Flash`, input goes from $0.4583 to $0.427 per 1M, cached input from $0.02917 to $0.0104, and output from $1.375 to $1.771.
+- **`reasoning_effort` on `deepseek-v4.1-flash`** now defaults to `"high"` instead of `"max"`, and `"none"` switches thinking off instead of running as `"low"`.
+- **Backup for `DeepSeek-V4-Flash`.** If the new model is briefly unavailable, requests that still name `DeepSeek-V4-Flash` are answered by the October 17 snapshot at the same price, which may run outside India. Requests that name a V4.1 ID never use it.
+- `DeepSeek-V4-Pro` is unchanged. The catalogue is now 122 models (55 LLM).
+
 ### Key model lists accept the successor of a sunset model (2026-12-05)
 
 - **An API key's `allowed_models` list now treats a model ID past its sunset date and its successor as the same model.** A key that lists `gpt-5.5` can call `gpt-6-sol`, and a key that lists `gpt-6-sol` can call `gpt-5.5`; before, the successor was refused with `403 model_not_allowed` even though the listed ID already ran as it. No other model is added to a key. Lists saved with a sunset ID now store the successor, and keys saved before were moved the same way. See [model access](/docs/model-access#error-handling).

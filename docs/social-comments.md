@@ -169,7 +169,7 @@ is never returned):
 | `409` | The account is disconnected, or its access token is unavailable. |
 | `422` | Meta rejected the call — the comment or post may no longer exist. |
 | `429` | Meta is rate-limiting the account. Wait and retry. |
-| `503` | The upstream call failed, or Meta did not answer in time. After a timeout the action may not have applied. Check, then retry. |
+| `503` | The upstream call failed, or Meta did not answer in time. After a timeout the action may or may not have applied: for a reply, check the comment's replies before sending it again, or it can be posted twice. |
 
 Every endpoint on this page also exists in the legacy account-id-in-path form
 (`GET /api/v1/facebook/{page_uuid}/posts/{post_id}/comments` and siblings), which
