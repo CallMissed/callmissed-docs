@@ -147,6 +147,14 @@ visible rather than reported as whole:
 { "status": "sent", "sent": 2, "message_ids": ["aWdfZG1fMTo...QUFB", "aWdfZG1fMTo...QkJC"] }
 ```
 
+When some parts went out and a later one failed, the status is `partial` and
+`unsent_parts` lists the part numbers that were not delivered, so you can send
+only those again:
+
+```json
+{ "status": "partial", "sent": 1, "parts": 3, "unsent_parts": [2, 3], "message_ids": ["aWdfZG1fMTo...QUFB"], "detail": "Parts 1-1 of 3 were sent; the rest were not. Send only the missing text." }
+```
+
 Facebook returns a single `message_id` (which can be `null` if Meta omitted it):
 
 ```json
@@ -156,7 +164,9 @@ Facebook returns a single `message_id` (which can be `null` if Meta omitted it):
 Text only — there is no attachment, template or quick-reply parameter on these
 endpoints. A send fails with `409` when no thread exists for the recipient (the
 window was never opened), `400` when the window has closed, `404` when the account
-is not one of yours, and `503` when the upstream send fails.
+is not one of yours, and `503` when the upstream send fails. After a `503` caused
+by Meta not answering in time, the message may still have been delivered: check
+the thread before sending it again.
 
 ## Messaging analytics
 

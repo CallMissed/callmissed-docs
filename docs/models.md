@@ -17,7 +17,7 @@ Every model CallMissed serves — Indic STT/TTS/LLM, fast direct-routed LLMs, fi
 
 ## Overview
 
-124 models, one OpenAI-compatible API. Same auth, same request shape — change
+127 models, one OpenAI-compatible API. Same auth, same request shape — change
 the `model` field and nothing else.
 
 | Group | What it is |
@@ -25,7 +25,7 @@ the `model` field and nothing else.
 | **Fast LLMs** | Gemma 4 31B, the default for voice agents. |
 | **Indic models** | Speech-to-text for 22 Indian languages, plus text-to-speech and LLMs built for Indian languages (see the TTS table below for each voice model's languages). |
 | **Direct-routed LLMs** | Sub-2s open-weights models: Kimi K2.5/K2.6/K2.7 Code and GPT-OSS. |
-| **First-party** | `gpt-6-*`, `gpt-6.1-sol`, `grok-4.3`, `DeepSeek-V4-*`, realtime voice, plus first-party STT/TTS. Older GPT models were [delisted](#retired-and-deprecated-models). |
+| **First-party** | `gpt-6-*`, `gpt-6.1-*`, `gpt-6.2-sol`, `gpt-6.3-astra`, `grok-4.3`, `DeepSeek-V4-Pro`, realtime voice, plus first-party STT/TTS. Older GPT models were [delisted](#retired-and-deprecated-models). |
 | **On demand** | [More models we deploy on request](#models-on-demand). |
 
 ## Models API
@@ -86,9 +86,9 @@ The free tier includes **11 models** across four categories. Use `GET /api/v1/mo
 
 A free-plan key calling a paid model gets `403 model_not_available` — it is not billed, it is refused. Upgrade to Starter or above first.
 
-The Claude models (`claude-opus-5-5`, `claude-sonnet-5-5`, `claude-haiku-5-5`) are the exception: they need the Pro plan or higher. A free or Starter key gets `403 model_not_available` with the message `Model '<id>' requires the Pro plan or higher. Upgrade at https://console.callmissed.com/org/plans`.
+The Claude models (`claude-opus-5-6`, `claude-sonnet-5-6`, `claude-opus-5-5`, `claude-sonnet-5-5`, `claude-haiku-5-5`) are the exception: they need the Pro plan or higher. A free or Starter key gets `403 model_not_available` with the message `Model '<id>' requires the Pro plan or higher. Upgrade at https://console.callmissed.com/org/plans`.
 
-All other models — including `kimi-k3.1-pro`, `glm-5.3`, `glm-5.3-flash`, `deepseek-v4.1-flash`, `deepseek-v4.1-flash-1017`, `gemma-4-31b`, `deepgram-think-fast`, `deepgram-phonellm-mini`, the `gemini-*` chat models, first-party IDs (`gpt-6-*`, `gpt-6.1-sol`, `grok-4.3`, `DeepSeek-V4-*`, `gpt-realtime-2.1*`, `gpt-live-1`, first-party STT/TTS), the other speech models (`gnani-*`, `ink-*`, `sonic-3.6`, `assemblyai-*`, `inworld-*`, `rime-coda`, `fish-audio-*`, `gradium-*`, `deepgram-flux-tts`, `microsoft-*`), the Deepgram direct line (`deepgram-nova-3`, `deepgram-flux-general-en/multi`, `deepgram-nova-2-*` domain variants, `deepgram-whisper-*`, `deepgram-aura-2`, `deepgram-aura-1`, Deepgram Voice Agent `deepgram-voice-*` ids, the `deepgram-summarize/topics/sentiment/intents` Audio Intelligence features, and the `deepgram-text-summarize/topics/sentiment/intents` Text Intelligence features), and paid image models (`flux-2-pro`, `gpt-image-2.5-*`, `nano-banana-*`, `gemini-3.1-flash-lite-image`) — require a paid plan (Starter or higher), except Claude models, which need Pro or higher.
+All other models — including `kimi-k3.1-pro`, `glm-5.3`, `glm-5.3-flash`, `deepseek-v4.1-flash-1214`, `gemma-4-31b`, `deepgram-think-fast`, `deepgram-phonellm-mini`, the `gemini-*` chat models, first-party IDs (`gpt-6-*`, `gpt-6.1-*`, `gpt-6.2-sol`, `gpt-6.3-astra`, `grok-4.3`, `DeepSeek-V4-Pro`, `gpt-realtime-2.1*`, `gpt-live-1`, first-party STT/TTS), the other speech models (`gnani-*`, `ink-*`, `sonic-3.6`, `assemblyai-*`, `inworld-*`, `rime-coda`, `fish-audio-*`, `gradium-*`, `deepgram-flux-tts`, `microsoft-*`), the Deepgram direct line (`deepgram-nova-3`, `deepgram-flux-general-en/multi`, `deepgram-nova-2-*` domain variants, `deepgram-whisper-*`, `deepgram-aura-2`, `deepgram-aura-1`, Deepgram Voice Agent `deepgram-voice-*` ids, the `deepgram-summarize/topics/sentiment/intents` Audio Intelligence features, and the `deepgram-text-summarize/topics/sentiment/intents` Text Intelligence features), and paid image models (`flux-2-pro`, `gpt-image-2.5-*`, `nano-banana-*`, `gemini-3.1-flash-lite-image`) — require a paid plan (Starter or higher), except Claude models, which need Pro or higher.
 
 ### Pricing
 
@@ -101,6 +101,11 @@ All models are pay-per-use. Pricing is in US$ at US$1 = ₹96; you pay in credit
 | `gpt-6-sol` | $2.083 | $10.42 |
 | `gpt-6-luna` | $0.1042 | $0.5208 |
 | `gpt-6.1-sol` | $2.083 | $10.42 |
+| `gpt-6.3-astra` | $8.333 | $41.67 |
+| `gpt-6.2-sol` | $2.083 | $10.42 |
+| `gpt-6.1-terra` | $1.042 | $5.208 |
+| `claude-opus-5-6` *(Pro plan and up)* | $4.167 | $20.83 |
+| `claude-sonnet-5-6` *(Pro plan and up)* | $2.083 | $10.42 |
 | `claude-opus-5-5` *(Pro plan and up)* | $4.167 | $20.83 |
 | `claude-sonnet-5-5` *(Pro plan and up)* | $2.083 | $10.42 |
 | `claude-haiku-5-5` *(Pro plan and up)* | $0.1042 ($0.5208 for prompts over 100K tokens) | $0.5208 ($2.604 for prompts over 100K tokens) |
@@ -201,17 +206,16 @@ For low-latency English / Spanish voice agents, see `deepgram-aura-2`. For steer
 | `sarvam-105b` | 105B MoE | 128K tokens | Complex reasoning, agentic tasks, long documents |
 | `sarvam-105b-conversations` | 105B MoE | 32K tokens | Conversation and voice agents, tool calling |
 | `glm-5.3` | Z.ai GLM 5.3 | 1M tokens | Long-context reasoning, tool calling (text only) |
-| `deepseek-v4.1-flash` | DeepSeek V4.1 Flash | 1M tokens | Long-document analysis, agentic workflows, tool calling (text only) |
 | `glm-5.3-flash` | Z.ai GLM 5.3 Flash | 1M tokens | Fast, low-cost coding agents and tool use, with image input |
 | `kimi-k3.1-pro` | Moonshot Kimi K3.1 Pro (2.8T MoE, 104B active) | 1M tokens | Agentic coding and research, long-horizon tool use, image input, JSON mode |
-| `deepseek-v4.1-flash-1017` | DeepSeek V4.1 Flash 1017 | 1M tokens | Long-document analysis, agentic workflows, tool calling, image input |
+| `deepseek-v4.1-flash-1214` | DeepSeek V4.1 Flash 1214 | 1M tokens | Long-document analysis, agentic workflows, tool calling, image input |
 | `gemma-4-31b` | Google Gemma 4 31B | 128K tokens | Fast answers with thinking off, image input, tool calling, voice agents |
 | `deepgram-think-fast` | Deepgram Think-Fast (early access) | 32K tokens | Voice agents: follows a system prompt, calls tools, writes replies meant to be spoken (text only) |
 | `deepgram-phonellm-mini` | phoneLLM mini by Pipecat (early access) | 32K tokens | Voice pipelines where speed matters most, tool calling (text only) |
 
-`glm-5.3` and `deepseek-v4.1-flash` always reason. `reasoning_effort` takes `"low"`, `"high"` or `"max"` (the default when omitted); `"none"` and `"minimal"` map to `"low"`, `"medium"` to `"high"` and `"xhigh"` to `"max"`. Reasoning tokens bill as output. `glm-5.3-flash` always reasons too, with levels `"low"`, `"high"` and `"max"` and `"high"` as the default when omitted; its `"none"`, `"minimal"`, `"medium"` and `"xhigh"` mappings are the same as `glm-5.3`. `deepseek-v4.1-flash-1017` is the October 17 snapshot of DeepSeek V4.1 Flash: it reasons at `"high"` by default and `"none"` switches thinking off. Both new models accept image input as base64 data URIs (we fetch and inline `https://` image URLs for you), tool calling and streaming; `glm-5.3-flash` also supports structured output with a JSON schema, and `deepseek-v4.1-flash-1017` supports `tool_choice: "required"`. When you omit `max_tokens` we send 16,384. `gemma-4-31b` answers without thinking by default. `reasoning_effort: "low"`, `"medium"` or `"high"` switch thinking on; the level does not reliably change how much it thinks. `"none"` and `"minimal"` keep it off. Both are paid-plan models.
+`glm-5.3` always reasons. `reasoning_effort` takes `"low"`, `"high"` or `"max"` (the default when omitted); `"none"` and `"minimal"` map to `"low"`, `"medium"` to `"high"` and `"xhigh"` to `"max"`. Reasoning tokens bill as output. `glm-5.3-flash` always reasons too, with levels `"low"`, `"high"` and `"max"` and `"high"` as the default when omitted; its `"none"`, `"minimal"`, `"medium"` and `"xhigh"` mappings are the same as `glm-5.3`. `deepseek-v4.1-flash-1214` is the December 14 snapshot of DeepSeek V4.1 Flash: it reasons at `"high"` by default and `"none"` switches thinking off. Both Flash models accept image input as base64 data URIs (we fetch and inline `https://` image URLs for you), tool calling and streaming; `glm-5.3-flash` also supports structured output with a JSON schema, and `deepseek-v4.1-flash-1214` supports `tool_choice: "required"`. When you omit `max_tokens` we send 16,384. `gemma-4-31b` answers without thinking by default. `reasoning_effort: "low"`, `"medium"` or `"high"` switch thinking on; the level does not reliably change how much it thinks. `"none"` and `"minimal"` keep it off. Both are paid-plan models.
 
-Both `sarvam-105b` models support hybrid thinking via `reasoning_effort: "low" | "high" | "max"`, and `"xhigh"` maps to `"max"`. `"none"` and `"minimal"` switch thinking fully off. `"medium"` is not one of their levels, so it is dropped and the model runs at its default. Other models with a full off switch: `kimi-k2.5`, `kimi-k2.6`, `gemma-4-31b`, `DeepSeek-V4-Pro`, `DeepSeek-V4-Flash`, or a GPT-5.5 / GPT-5.6 / GPT-6 model with `reasoning_effort: "none"`. See the [per-model matrix](/docs/api-speed#3-reasoning-effort-by-model).
+Both `sarvam-105b` models support hybrid thinking via `reasoning_effort: "low" | "high" | "max"`, and `"xhigh"` maps to `"max"`. `"none"` and `"minimal"` switch thinking fully off. `"medium"` is not one of their levels, so it is dropped and the model runs at its default. Other models with a full off switch: `kimi-k2.5`, `kimi-k2.6`, `gemma-4-31b`, `DeepSeek-V4-Pro`, `deepseek-v4.1-flash-1214`, or a GPT-5.5, GPT-5.6, `gpt-6-sol`, `gpt-6-luna` or `gpt-6.1-terra` model with `reasoning_effort: "none"`. See the [per-model matrix](/docs/api-speed#3-reasoning-effort-by-model).
 
 ## Audio Models
 
@@ -394,6 +398,10 @@ except `kimi-k2.5-fast`, which was never on it and stays paid-only.
 The retired image IDs do not: the free plan has no image model, and a free key
 gets `403 model_not_available`.
 
+**Delisted on 2026-12-29.** `DeepSeek-V4-Flash`, `deepseek-v4.1-flash` and
+`deepseek-v4.1-flash-1017` are answered by, and billed at the price of,
+`deepseek-v4.1-flash-1214`. Their IDs still work.
+
 **Delisted on 2026-11-16.** The 34 models deprecated on 2026-10-17 reached
 their sunset date. Their IDs still work: a request that names one is answered
 by, and billed as, its successor. They are no longer listed by
@@ -408,7 +416,7 @@ to a request that names it carries `Deprecation`, `Sunset` and
 
 ## Models on Demand
 
-`GET /api/v1/models` lists everything in the catalogue today: **124** model IDs.
+`GET /api/v1/models` lists everything in the catalogue today: **127** model IDs.
 Models marked `status: "maintenance"` return `503` until they are back.
 
 Beyond that we deploy **more models on request** on CallMissed
@@ -427,13 +435,17 @@ Credit-covered first-party models. Use the bare model ID in API requests — e.g
 | `gpt-6-sol` | LLM | GPT-6 frontier reasoning, 1.05M context, vision + tools |
 | `gpt-6-luna` | LLM | GPT-6 efficient, high-volume, 1.05M context |
 | `gpt-6.1-sol` | LLM | GPT-6.1 near-frontier for complex coding and professional work, 1.05M context, vision + tools |
+| `gpt-6.3-astra` | LLM | GPT-6.3 flagship reasoning for complex coding, visual design and research, 1.05M context, vision + tools |
+| `gpt-6.2-sol` | LLM | GPT-6.2 for everyday work, from coding to agents at scale, 1.05M context, vision + tools |
+| `gpt-6.1-terra` | LLM | GPT-6.1 fast, efficient model for visual reasoning, computer use and writing, 1.05M context, vision + tools |
+| `claude-opus-5-6` | LLM | Anthropic Claude Opus 5.6 for long-running agentic coding and knowledge work, 1M context, vision + tools (Pro plan and up). Anthropic keeps its requests and responses for 30 days |
+| `claude-sonnet-5-6` | LLM | Anthropic Claude Sonnet 5.6, the best combination of speed and intelligence, 1M context, vision + tools (Pro plan and up) |
 | `claude-opus-5-5` | LLM | Anthropic Claude Opus 5.5 for long-running agentic coding and knowledge work, 1M context, vision + tools (Pro plan and up) |
 | `claude-sonnet-5-5` | LLM | Anthropic Claude Sonnet 5.5, the best combination of speed and intelligence, 1M context, vision + tools (Pro plan and up) |
 | `claude-haiku-5-5` | LLM | Anthropic Claude Haiku 5.5 for high-volume, latency-sensitive work, 1M context, vision + tools (Pro plan and up) |
 | `grok-4.3` | LLM | xAI Grok, 200K context |
 | `kimi-k3.1-pro` | LLM | Moonshot K3.1 Pro, 1M context, vision + tools + reasoning (paid plans only) |
 | `DeepSeek-V4-Pro` | LLM | Flagship DeepSeek reasoning, 1M context, tools (text-only) |
-| `DeepSeek-V4-Flash` | LLM | Fast DeepSeek reasoning, 1M context, tools |
 | `gpt-realtime-2.1` | Realtime voice | Latest realtime — better recognition, silence/interrupt handling, live |
 | `gpt-realtime-2.1-mini` | Realtime voice | Distilled low-cost 2.1 realtime, live |
 | `gpt-live-1` | Realtime voice | GPT Live speech-to-speech — audio + text only, 14 voices, $0.05208/min, live |
@@ -447,9 +459,9 @@ See [Credits & Rate Limits](/docs/credits-rate-limits) for per-model USD pricing
 
 ## Full Model Catalog
 
-A curated, representative slice of the **124** models (57 LLM · 34 STT · 25 TTS · 6 image · 2 embedding) served by `GET /api/v1/models` as of the latest deploy — the per-domain variants of the direct Deepgram STT line and the `deepgram-voice-*` managed LLM ids are covered in their own sections above rather than repeated below. For live pricing and capability flags (`supports_vision`, `supports_tools`, `free`), query the API — it always reflects the current catalog.
+A curated, representative slice of the **127** models (60 LLM · 34 STT · 25 TTS · 6 image · 2 embedding) served by `GET /api/v1/models` as of the latest deploy — the per-domain variants of the direct Deepgram STT line and the `deepgram-voice-*` managed LLM ids are covered in their own sections above rather than repeated below. For live pricing and capability flags (`supports_vision`, `supports_tools`, `free`), query the API — it always reflects the current catalog.
 
-### LLM (29 models)
+### LLM (32 models)
 
 | Model ID | Description | Context | Free | Pricing |
 |----------|-------------|---------|------|---------|
@@ -461,20 +473,23 @@ A curated, representative slice of the **124** models (57 LLM · 34 STT · 25 TT
 | `gpt-6-sol` | Frontier reasoning for enterprise agents, coding and complex knowledge work. Vision, reasoning, tools. | 1.05M | No | $2.083 in / $10.42 out per 1M |
 | `gpt-6-luna` | Efficient GPT-6 for high-volume, cost-sensitive workloads. Vision, reasoning, tools. | 1.05M | No | $0.1042 in / $0.5208 out per 1M |
 | `gpt-6.1-sol` | Near-Astra performance for complex coding, computer use and professional work at a lower cost. Vision, reasoning, tools. | 1.05M | No | $2.083 in / $10.42 out per 1M |
+| `gpt-6.3-astra` | Flagship reasoning model for complex coding, visual design and research. Vision, reasoning, tools. | 1.05M | No | $8.333 in / $41.67 out per 1M ($0.4167 cached input) |
+| `gpt-6.2-sol` | Go-to model for everyday work, from coding to powering agents at scale. Vision, reasoning, tools. | 1.05M | No | $2.083 in / $10.42 out per 1M ($0.1042 cached input) |
+| `gpt-6.1-terra` | Fast, efficient model for visual reasoning, precise computer use and clear, natural writing. Vision, reasoning, tools. | 1.05M | No | $1.042 in / $5.208 out per 1M ($0.05208 cached input) |
+| `claude-opus-5-6` | Anthropic Claude Opus 5.6 for long-running agentic coding and knowledge work. 128K max output. Vision, reasoning, tools. Pro plan and up. Anthropic keeps requests to this model and its responses for 30 days. | 1M | No | $4.167 in / $20.83 out per 1M ($0.2083 cached input) |
+| `claude-sonnet-5-6` | Anthropic Claude Sonnet 5.6, the best combination of speed and intelligence. 128K max output. Vision, reasoning, tools. Pro plan and up. | 1M | No | $2.083 in / $10.42 out per 1M ($0.1042 cached input) |
 | `claude-opus-5-5` | Anthropic Claude Opus 5.5 for long-running agentic coding and knowledge work. 128K max output. Vision, reasoning, tools. Pro plan and up. | 1M | No | $4.167 in / $20.83 out per 1M ($0.2083 cached input) |
 | `claude-sonnet-5-5` | Anthropic Claude Sonnet 5.5, the best combination of speed and intelligence. 128K max output. Vision, reasoning, tools. Pro plan and up. | 1M | No | $2.083 in / $10.42 out per 1M ($0.1042 cached input) |
 | `claude-haiku-5-5` | Anthropic Claude Haiku 5.5 for high-volume, latency-sensitive tasks such as classification, extraction and routing. 128K max output. Vision, reasoning, tools. Pro plan and up. | 1M | No | $0.1042 in / $0.5208 out per 1M ($0.01042 cached input); prompts over 100K tokens (cached tokens included) bill $0.5208 / $2.604 ($0.05208 cached) |
 | `grok-4.3` | xAI Grok 4.3. Reasoning + vision (images of at least 512 pixels in total; smaller returns `400`). Reasoning tokens bill as output. | 200K | No | $3.646 in / $15.63 out per 1M |
 | `DeepSeek-V4-Pro` | Flagship DeepSeek reasoning. Tools. Text-only. | 1M | No | $1.813 in / $4.125 out per 1M |
-| `DeepSeek-V4-Flash` | Fast, affordable DeepSeek reasoning. Tools. Text-only. | 1M | No | $0.4583 in / $1.375 out per 1M |
 | `kimi-k2.5` | Strong on coding and math. Vision. | 262K | Yes | $0.8438 in / $4.219 out per 1M |
 | `kimi-k2.6` | Improved reasoning and coding over K2.5. Vision. | 262K | Yes | $1.333 in / $5.625 out per 1M |
 | `kimi-k2.7-code` | 1T-param agentic coding. Vision + tools. | 262K | Yes | $1.333 in / $5.625 out per 1M |
 | `kimi-k3.1-pro` | Moonshot AI's most capable open-weight multimodal agentic model. Image input, tools, JSON mode, reasoning (low / high / max, always on). 128K default max output. Paid plans only. | 1M | No | $2.083 in / $10.42 out per 1M ($0.2083 cached input) |
 | `glm-5.3` | Z.ai GLM 5.3. Tools + reasoning (low / high / max). Text-only. | 1M | No | $2.125 in / $6.667 out per 1M |
-| `deepseek-v4.1-flash` | DeepSeek V4.1 Flash. Tools + reasoning (low / high / max). Text-only. | 1M | No | $0.427 in / $1.771 out per 1M |
 | `glm-5.3-flash` | Z.ai GLM 5.3 Flash. Fast, low-cost. Vision + tools + reasoning (low / high / max). | 1M | No | $0.229 in / $0.760 out per 1M |
-| `deepseek-v4.1-flash-1017` | DeepSeek V4.1 Flash, October 17 snapshot. Vision + tools + reasoning (off by `none`; default high). | 1M | No | $0.427 in / $1.771 out per 1M |
+| `deepseek-v4.1-flash-1214` | DeepSeek V4.1 Flash, December 14 snapshot. Vision + tools + reasoning (off by `none`; default high). | 1M | No | $0.427 in / $1.771 out per 1M |
 | `gpt-oss-120b` | Open-weight 120B MoE. Reasoning-grade at lower cost. | 131K | Yes | $1.042 in / $4.167 out per 1M |
 | `gemma-4-31b` | Gemma 4 31B instruct. Fast with thinking off, vision, tools. | 128K | No | $0.3646 in / $0.9375 out per 1M |
 | `deepgram-think-fast` | Deepgram Think-Fast. Early access, built for voice agents. Tools + reasoning (none / minimal / low / medium / high). Text-only. | 32K | No | $0.3646 in / $0.9375 out per 1M |

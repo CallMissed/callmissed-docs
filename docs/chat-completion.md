@@ -138,7 +138,7 @@ curl -X POST https://api.callmissed.com/v1/chat/completions \
 | `logit_bias` | object | Token id → bias between `-100` and `100`; at most 1,024 entries |
 | `logprobs` | boolean | Return log probabilities |
 | `top_logprobs` | integer | Top N log probs per token, `0`–`20` |
-| `tools` | array | Up to 10,000 function definitions (128 on the GPT-4o, GPT-4.1, GPT-5 and GPT-6 models other than `gpt-6.1-sol`) — see [Function Calling](/docs/chat-function-calling) |
+| `tools` | array | Up to 10,000 function definitions (128 on the GPT-4o, GPT-4.1, GPT-5 and GPT-6 models other than `gpt-6.1-sol`, `gpt-6.2-sol` and `gpt-6.3-astra`) — see [Function Calling](/docs/chat-function-calling) |
 | `tool_choice` | string or object | `"auto"`, `"none"`, `"required"`, or `{"type": "function", "function": {"name": "..."}}` |
 | `parallel_tool_calls` | boolean | Allow parallel function calls |
 | `response_format` | object | `{"type": "json_object"}` or `{"type": "json_schema", "json_schema": {...}}` |
@@ -220,17 +220,17 @@ resp = client.chat.completions.create(
 )
 ```
 
-Vision-capable models: `claude-opus-5-5`, `claude-sonnet-5-5`, `claude-haiku-5-5`, `gpt-6.1-sol`, `gpt-6-sol`, `gpt-6-luna`, `grok-4.3`, `gemini-3.8-flash`,
-`gemini-3.5-flash-lite`, `gemini-3.1-pro-preview`, `gemma-4-31b`, `glm-5.3-flash`, `deepseek-v4.1-flash-1017`,
+Vision-capable models: `claude-opus-5-6`, `claude-sonnet-5-6`, `claude-opus-5-5`, `claude-sonnet-5-5`, `claude-haiku-5-5`, `gpt-6.3-astra`, `gpt-6.2-sol`, `gpt-6.1-terra`, `gpt-6.1-sol`, `gpt-6-sol`, `gpt-6-luna`, `grok-4.3`, `gemini-3.8-flash`,
+`gemini-3.5-flash-lite`, `gemini-3.1-pro-preview`, `gemma-4-31b`, `glm-5.3-flash`, `deepseek-v4.1-flash-1214`,
 `kimi-k2.5`, `kimi-k2.6`, `kimi-k2.7-code`, `kimi-k3.1-pro`.
 
 `GET /v1/models` is authoritative. Read `supports_vision` there rather than
 hard-coding this list.
 
 An `image_url` may be an `https://` URL or a base64 data URL. The Gemini models,
-`gemma-4-31b`, `glm-5.3-flash` and `deepseek-v4.1-flash-1017` only take image bytes, so CallMissed downloads a URL image
+`gemma-4-31b`, `glm-5.3-flash` and `deepseek-v4.1-flash-1214` only take image bytes, so CallMissed downloads a URL image
 for them: it must be publicly reachable without redirects, return an image
-content type, and be at most 20 MB (10 MB for `gemma-4-31b`, `glm-5.3-flash` and `deepseek-v4.1-flash-1017`). Gemini accepts
+content type, and be at most 20 MB (10 MB for `gemma-4-31b`, `glm-5.3-flash` and `deepseek-v4.1-flash-1214`). Gemini accepts
 PNG, JPEG, WEBP, HEIC and HEIF. If a download fails the request returns `400`;
 send base64 to avoid the extra fetch.
 
@@ -274,10 +274,10 @@ Snapshot — `GET /v1/models` is authoritative:
 
 | Model | context_window |
 |-------|----------------|
-| `gpt-6-sol`, `gpt-6-luna`, `gpt-6.1-sol` | 1,050,000 |
-| `claude-opus-5-5`, `claude-sonnet-5-5`, `claude-haiku-5-5` | 1,000,000 |
-| `glm-5.3`, `glm-5.3-flash`, `deepseek-v4.1-flash`, `deepseek-v4.1-flash-1017`, `kimi-k3.1-pro` | 1,048,576 |
-| `DeepSeek-V4-Pro`, `DeepSeek-V4-Flash` | 1,000,000 |
+| `gpt-6.3-astra`, `gpt-6.2-sol`, `gpt-6.1-terra`, `gpt-6.1-sol`, `gpt-6-sol`, `gpt-6-luna` | 1,050,000 |
+| `claude-opus-5-6`, `claude-sonnet-5-6`, `claude-opus-5-5`, `claude-sonnet-5-5`, `claude-haiku-5-5` | 1,000,000 |
+| `glm-5.3`, `glm-5.3-flash`, `deepseek-v4.1-flash-1214`, `kimi-k3.1-pro` | 1,048,576 |
+| `DeepSeek-V4-Pro` | 1,000,000 |
 | `kimi-k2.5`, `kimi-k2.6`, `kimi-k2.7-code` | 262,144 |
 | `grok-4.3` | 200,000 |
 | `sarvam-105b`, `gpt-oss-120b`, `gemma-4-31b` | 131,072 |
@@ -300,7 +300,7 @@ automatically — there is nothing to turn on. Cached prompt tokens are billed a
 the model's cached-input rate where one is published (see [Models](/docs/models));
 a model with no cached rate bills them at its normal input rate. Tokens written
 to the cache are billed at the input rate, except on models that publish a
-separate cache-write rate (such as `gpt-6.1-sol`, `claude-opus-5-5`, `claude-sonnet-5-5` and `claude-haiku-5-5`).
+separate cache-write rate (such as `gpt-6.3-astra`, `gpt-6.2-sol`, `gpt-6.1-terra`, `gpt-6.1-sol` and the Claude models).
 
 Every response reports the cached share of the prompt:
 
@@ -412,7 +412,7 @@ All errors return the OpenAI-compatible envelope:
 | `400` | `region_unavailable` | India-only processing is on and the model is not processed in India |
 | `400` | `context_length_exceeded` | The prompt is longer than the model's context window |
 | `400` | `too_many_tools` | The request sends more tools than the model accepts (128 on the GPT models listed in [Function Calling](/docs/chat-function-calling)) |
-| `400` | `max_tokens_too_small` | `max_tokens` below 3 on `gpt-6-sol`, `gpt-6-luna` or `gpt-6.1-sol`, or below 16 on `gpt-6.1-sol` when `tools` are sent |
+| `400` | `max_tokens_too_small` | `max_tokens` below 3 on any GPT-6 model, or below 16 on `gpt-6.3-astra`, `gpt-6.2-sol` or `gpt-6.1-sol` when `tools` are sent |
 | `400` | `max_tokens_too_large` | `max_tokens` above the model's `max_output_tokens` (for example 65,536 on the `gemini-*` models, 128,000 on the GPT-6 models) |
 | `401` | `invalid_api_key` / `api_key_expired` | Missing, malformed or revoked key / expired key |
 | `402` | `insufficient_credits` | Balance exhausted, or already held by your other in-flight requests: each request holds its estimated cost (input plus `max_tokens`, or up to 4,096 output tokens when unset) until it finishes, then is charged its real cost. `X-Credits-Balance` carries the balance |

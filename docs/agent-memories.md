@@ -109,6 +109,7 @@ Everything one agent has been told to remember, newest first. Requires `bots:rea
 | `bot_id` | `uuid` | **Required.** The agent whose memories to list |
 | `limit` | `integer` | 1 to 200, default 100 |
 | `memory_type` | `string` | Optional. `fact` or `rule` to list only that type. Omit it to list both |
+| `contact_id` | `string` | Optional. Only memories about this WhatsApp Personal contact (the `contact_refs` value) |
 
 ```bash
 curl "https://api.callmissed.com/api/v1/agent-memories?bot_id=b1f2c3d4-5678-90ab-cdef-1234567890ab&limit=50" \

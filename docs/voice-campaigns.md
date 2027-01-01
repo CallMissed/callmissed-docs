@@ -64,6 +64,8 @@ A brand-new campaign is a `draft`, and `draft` cannot jump straight to `running`
 | `quiet_hours_start` | integer 0–23 | No | Earliest local hour a call may be placed. Default `9` |
 | `quiet_hours_end` | integer 1–24 | No | Latest local hour. Must be after the start. Default `21` |
 | `max_attempts` | integer 1–5 | No | Retries per contact. Default `3` |
+| `retry_delay_minutes` | integer 10–1440 | No | Wait before a busy, unanswered or failed contact is called again. It doubles after each try. Default `15`. Calling hours still apply, so a redial due outside them waits for the window. `null` restores the default. Changing it needs an owner or admin when signed in to the dashboard |
+| `retry_max_delay_minutes` | integer 10–1440 | No | Longest wait between tries. Default `240`, or `retry_delay_minutes` if that is longer. Cannot be shorter than `retry_delay_minutes` (`422`) |
 | `dial_mode` | `preview` \| `power` \| `parallel` \| `concurrent` | No | Default `power` |
 | `pace_seconds` | integer 5–3600 | No | Seconds between calls in `power` mode. Default `30` |
 | `parallel_lines` | integer 1–5 | No | Calls at once in `parallel` mode. Default `1` |
@@ -174,7 +176,7 @@ A campaign that is not yours returns `404`, never another account's row.
 
 `PATCH /{campaign_id}` · scope `campaigns:write`
 
-Accepts `name`, `scheduled_at`, `from_number_id` and every rail, answering-machine (`amd_enabled`, `amd_mode`, `voicemail_template_id`) and DLT field from the create table. `bot_id` cannot be changed after creation. Anything you leave out is kept; an empty string clears a DLT field. **Status is not settable here** — use the transition endpoint below, so the allowed-move table always applies.
+Accepts `name`, `scheduled_at`, `from_number_id` and every rail, redial wait, answering-machine (`amd_enabled`, `amd_mode`, `voicemail_template_id`) and DLT field from the create table. `bot_id` cannot be changed after creation. Anything you leave out is kept; an empty string clears a DLT field. **Status is not settable here** — use the transition endpoint below, so the allowed-move table always applies.
 
 ## Change status
 

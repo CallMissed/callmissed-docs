@@ -417,6 +417,12 @@ The optional `config` object holds per-number call-handling overrides that **win
 | `max_call_duration_seconds` | integer | 30–14400 |
 | `allow_interruptions` | boolean | `false` turns barge-in off on this number, e.g. for a scripted disclosure. A speech-to-speech model always lets the caller interrupt, so `false` is ignored on one |
 | `tools` | array of strings | Up to 20 agent tool names |
+| `ring_timeout_seconds` | integer | 15–80. How long a call placed from this number rings before it counts as unanswered |
+| `transfer_ring_timeout_seconds` | integer | 15–80. How long a person's phone rings on a live transfer |
+| `transfer_max_attempts` | integer | 1–5. Unanswered transfers per call before a callback is offered |
+| `transfer_max_duration_seconds` | integer | 300–3600. Longest a transferred call may last |
+| `wrap_up_notice_seconds` | integer | 10–300. Tell the agent to finish up this long before the call's time limit |
+| `click_to_call_ring_seconds` | integer | 15–60, default 40. How long click-to-call rings your own phone when it calls from this number |
 | `queue_id` | string | The call queue this number routes through. Normally set by [attaching a queue](/docs/call-handling-api#how-a-number-picks-one); keep it in the set you send, or the binding is cleared |
 | `menu_id` / `flow_id` | string | Accepted only as `null` or `""`, to clear an old binding. Any other value returns `422`, because inbound menus and flows are not available yet |
 
